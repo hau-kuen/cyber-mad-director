@@ -12,15 +12,15 @@
 
 ## Hermes
 
-把 `skills/电影导演/` 复制到 Hermes 的 skills 目录（项目级或用户级均可）。确认该目录内有 `SKILL.md`，并让 Agent 在「生成电影分镜 / 提示词 / 视频方案」时加载它。若 Hermes 需要清单文件，指向该目录即可，不必改技能包正文。
+把本仓库中的 `core/`、`schemas/` 与所需部门目录（推荐总控 `skills/master-director/` + 按需部门 `skills/creative-director/`、`skills/art-director/`、`skills/photography-director/`、`skills/film-director/`、`skills/production-qa/`）接入 Hermes 的 skills 目录或工作区。若历史配置仍引用 `skills/电影导演/`，可继续通过该兼容指针跳转至 `skills/film-director/`。
 
 ## Claude / Cursor / Codex
 
-将 `skills/电影导演/` 放到项目的 skills 目录，或在对话里指明该路径并要求先读 `SKILL.md`。Codex 若从本仓库根目录开工，应先读 [`AGENTS.md`](../AGENTS.md)。
+将 `skills/master-director/`（以及所需专业部门）放到项目的 skills 目录，或在对话里指向本仓库根目录并要求先读 [`AGENTS.md`](../AGENTS.md) 与 [`core/universal-rules.md`](../core/universal-rules.md)。系统会自动按 L1/L2/L3 档位按需加载对应部门，不一次吞下全仓。
 
 ## GPT 或其他助手
 
-若平台只支持知识库或单个文件，优先上传 `SKILL.md`，再按需上传 `agent-contract.md`、`lens-language.md`、`performance-direction.md`、`prompt-blocks.md`。不要只上传案例、不上传原则。平台有单文件大小限制时，改用 [`integrations/canvas/SKILL.md`](canvas/SKILL.md) 作为精简入口。
+若平台只支持知识库或单文件上传，优先使用 [`integrations/canvas/SKILL.md`](canvas/SKILL.md) 作为单文件精简入口（严格 <20,000 字，已覆盖商业摄影、美术指导、电影分镜与质检红线）；若支持多文件，按任务类型补传对应部门的 `SKILL.md` 与 `references/`（不要只上传案例、不上传原则）。
 
 ## 调用约定
 

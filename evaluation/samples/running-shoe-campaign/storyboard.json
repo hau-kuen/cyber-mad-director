@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "sample-running-shoe-campaign-01",
+  "produced_by": "film-director",
+  "upstream_refs": [
+    {
+      "schema_type": "visual-bible",
+      "ref_id": "sample-running-shoe-campaign-01",
+      "path": "evaluation/samples/running-shoe-campaign/visual-bible.json"
+    }
+  ],
+  "title": "AERO-CARBON 01 — 15s Pre-Dawn Slice Teaser",
+  "film_mode": "commercial_tvc",
+  "logline": "At dawn on wet city asphalt, a marathon runner locks into rhythm as the AERO-CARBON 01 slices cleanly through thin water film without slipping.",
+  "target_duration_seconds": 15,
+  "aspect_ratio": "16:9",
+  "director_style": "Controlled commercial kinetic realism",
+  "color_direction": "Cool-neutral pre-dawn urban concrete (60%), matte charcoal (30%), crisp electric orange shoe accent (10%); no neon.",
+  "characters": [
+    {
+      "id": "runner-01",
+      "name": "Urban Marathoner",
+      "identity_lock": "Lean East Asian male distance runner in late 20s, damp short black hair, natural skin texture with light sheen of sweat.",
+      "wardrobe": "Matte charcoal technical singlet, dark running shorts, matte charcoal compression socks, electric orange AERO-CARBON 01 running shoes."
+    }
+  ],
+  "locations": [
+    {
+      "id": "loc-crosswalk-dawn",
+      "description": "Empty urban concrete street and wet white zebra crosswalk shortly after rain at pre-dawn.",
+      "light_sources": [
+        "Overcast pre-dawn cool skylight",
+        "Controlled side-backlight rim separating water droplets and shoe silhouette"
+      ],
+      "blocking_notes": "Runner travels strictly frame-left to frame-right along the crosswalk axis; maintain 180-degree line on the curb side."
+    }
+  ],
+  "sound_design": {
+    "sync_ambience": true,
+    "music_score": true,
+    "notes": "Start with crisp wet rubber slap and tight breathing before a restrained percussive pulse enters at beat 2; drop to clean silence on end slate."
+  },
+  "beats": [
+    {
+      "beat_id": "beat-01-hook",
+      "time_range_hint": "0-5s",
+      "emotion_or_message": "Physical grip proof on wet zebra stripe",
+      "action_summary": "Ground-level forefoot strike slices cleanly through thin water film and drives forward with zero slip.",
+      "transition_out": "Cut on heel lift action"
+    },
+    {
+      "beat_id": "beat-02-rhythm",
+      "time_range_hint": "5-11s",
+      "emotion_or_message": "Quiet control at race pace",
+      "action_summary": "Mid-stride tracking shot shows composed breathing, clean forward lean, and exposed lateral carbon plate flashing through stride.",
+      "transition_out": "Match cut to product hero lock"
+    },
+    {
+      "beat_id": "beat-03-slate",
+      "time_range_hint": "11-15s",
+      "emotion_or_message": "Brand lockup and product clarity",
+      "action_summary": "Shoe settles into clean 3/4 lateral profile on wet dark asphalt with upper-right negative space reserved for logo and tagline.",
+      "transition_out": "Hold on clean end slate"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "sample-running-shoe-campaign-01",
+  "produced_by": "film-director",
+  "upstream_refs": [
+    {
+      "schema_type": "storyboard",
+      "ref_id": "sample-running-shoe-campaign-01",
+      "path": "evaluation/samples/running-shoe-campaign/storyboard.json"
+    }
+  ],
+  "title": "AERO-CARBON 01 — 15s Teaser Shot List",
+  "aspect_ratio": "16:9",
+  "shots": [
+    {
+      "id": "shot-tvc-01",
+      "beat_id": "beat-01-hook",
+      "purpose": "Prove wet-asphalt grip and propulsion through clean water-film split at ground level",
+      "shot_size": "ECU ground insert",
+      "duration_seconds": 5,
+      "camera": {
+        "format": "Full-Frame 35mm",
+        "position": "Curb side tracking parallel to the runner's right foot",
+        "height": "8cm above wet asphalt",
+        "angle": "Level with slight 5-degree upward tilt",
+        "distance": "0.7m",
+        "focal_length_mm": 35,
+        "aperture": "f/4",
+        "shutter_intent": "Crisp droplet definition with subtle motion energy",
+        "movement": "Slow ground-level tracking forward alongside the shoe"
+      },
+      "light": "Cool overcast pre-dawn skylight with controlled side-back strobe rim separating water arc and carbon midsole contour, 4:1 contrast ratio.",
+      "foreground": "Out-of-focus wet dark asphalt grain along the bottom edge",
+      "composition": "Shoe positioned in lower-left third moving toward frame right; upper-right 35% clean low-texture wet road.",
+      "product_or_subject_focus": "AERO-CARBON 01 lateral carbon plate window, midsole compression, and clean lateral brand mark free of splash occlusion",
+      "continuity_anchors": [
+        "Runner travels left to right",
+        "Electric orange shoe with matte charcoal compression sock",
+        "Wet white zebra stripe without neon reflections"
+      ],
+      "audio_cues": "Crisp wet rubber contact slap at 0.5s, thin water hiss, rhythmic breath"
+    },
+    {
+      "id": "shot-tvc-02",
+      "beat_id": "beat-02-rhythm",
+      "purpose": "Show composed human rhythm and forward body lean at pace",
+      "shot_size": "Medium tracking shot",
+      "duration_seconds": 6,
+      "camera": {
+        "format": "Full-Frame 35mm",
+        "position": "Three-quarter front-side tracking on the curb side of the 180-degree line",
+        "height": "Waist height 105cm",
+        "angle": "Eye-level to torso, 35 degrees off axis",
+        "distance": "2.6m",
+        "focal_length_mm": 50,
+        "aperture": "f/2.8",
+        "movement": "Steady lateral-forward vehicle tracking at matched running speed"
+      },
+      "light": "Directional pre-dawn skylight from frame right with soft bounce off wet pavement, natural skin texture without beauty retouch.",
+      "composition": "Runner placed in left third with generous lead room ahead on frame right; compressed grey urban concrete facades receding behind.",
+      "performance": {
+        "objective": "Hold steady sub-3-minute marathon rhythm without tension in shoulders",
+        "subtext": "Quiet command over early-morning fatigue",
+        "resistance": "Cold damp air and wet surface underfoot",
+        "physical_business": "Controlled arm swing at 90-degree elbow angle, steady rhythmic exhale",
+        "follow_through": "Eyes stay locked down the road ahead, never glancing at camera"
+      },
+      "eyeline": "Fixed forward off-frame right down the avenue",
+      "continuity_anchors": [
+        "Same runner-01 identity and matte charcoal kit",
+        "Left-to-right screen direction preserved"
+      ],
+      "audio_cues": "Steady footstrike tempo merges into restrained percussive pulse"
+    },
+    {
+      "id": "shot-tvc-03",
+      "beat_id": "beat-03-slate",
+      "purpose": "Deliver clean Hero product recognition and end-slate typography safe zone",
+      "shot_size": "Close-up product hero",
+      "duration_seconds": 4,
+      "camera": {
+        "format": "Medium Format digital look",
+        "position": "Lateral 3/4 front-side angle",
+        "height": "15cm above surface",
+        "angle": "Slightly elevated 10 degrees",
+        "distance": "1.1m",
+        "focal_length_mm": 85,
+        "aperture": "f/8",
+        "movement": "Subtle 4% slow push-in settling to static hold"
+      },
+      "light": "Soft overhead strip light with negative fill on front shadow side, tight contact shadow grounding outsole on wet asphalt.",
+      "composition": "Single hero shoe anchored in lower-left 45% in sharp focus; upper-right 40% clean dark grey wet asphalt safe zone for brand lockup.",
+      "product_or_subject_focus": "Full sharp focus from toe cap to heel counter, crisp logo, visible foam micro-pores and woven mesh texture",
+      "continuity_anchors": [
+        "Exact AERO-CARBON 01 colorway and wet asphalt texture from shot-tvc-01"
+      ],
+      "audio_cues": "Percussive pulse cuts cleanly on final beat, leaving crisp ambient resonance"
+    }
+  ]
+}

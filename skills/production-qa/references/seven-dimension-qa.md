@@ -8,7 +8,7 @@
 
 - **`visual_image_review`**：确实读取并目视检查了生成的静态图像文件。
 - **`video_keyframe_review`**：确实读取并检查了生成视频的抽帧序列（首帧/中段/尾帧）。
-- **`prompt_precheck_only`**：当前环境无法直接看图，仅对 Prompt 包和 JSON 参数做静态逻辑与规则审计。**严禁在未看图的情况下填写 `visual_image_review` 或给出虚假 `pass` 结论。**
+- **`prompt_precheck_only`**：当前环境无法直接看图，仅对 Prompt 包和 JSON 参数做静态逻辑与规则审计。**严禁在未看图的情况下填写 `visual_image_review` 或给出最终 `verdict: "pass"`**；前置检查通过时统一使用 `verdict: "precheck_passed_pending_visual"`。
 
 ---
 

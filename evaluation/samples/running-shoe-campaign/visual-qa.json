@@ -11,7 +11,7 @@
   ],
   "review_mode": "prompt_precheck_only",
   "iteration_round": 1,
-  "verdict": "pass",
+  "verdict": "precheck_passed_pending_visual",
   "overall_score": 91,
   "dimension_scores": {
     "creative_quality": {

@@ -14,8 +14,9 @@ description: >-
 
 ## 模块化知识库（按需读取）
 
-- `references/model-prompt-compilers.md`：Midjourney v7、FLUX、GPT Image、Gemini Image、Kling、Veo、WAN I2V 及 ComfyUI / `haukuen-CANVAS` 的语法编译规范与参数映射。
+- `references/model-prompt-compilers.md`：Midjourney v7（65–85 词高密度词序 + 正向禁否定词 + `--s 80–150`）、FLUX、GPT Image、Gemini Image、Kling、Veo、Seedance、WAN I2V 编译规范，以及**真实商业 SKU 两段式生产 SOP**。
 - `references/seven-dimension-qa.md`：七维度打分标尺、问题分级（`blocker` / `major` / `minor`）、返工路由与 `review_mode` 诚实边界。
+- `references/failure-modes.md`：**商业出图高频翻车修复库**（低仰拍三条腿、鞋底架桥、短裤防走光红线、色温黄昏漂移、安全区丢失等实测根因与定点修法）。
 - `references/consistency-and-negative-locks.md`：全局身份/产品/材质锁（`global_locks`）、参考图绑定（`reference_bindings`）与 AI 常见失真抑制。
 
 ---

@@ -22,6 +22,7 @@ description: >-
 
 ## 模块化知识库（按需读取）
 
+- `references/brief-audit-and-pop-rules.md`：甲方 Brief 冲突诊断（参考图打架/占比过小/顺色/缺安全区）、鞋服主色×地面反差速查表与终端 POP 3 米识别规范（**接商业 Brief 先读**）。
 - `references/visual-bible-system.md`：Visual Bible 60/30/10 色彩体系、调色方向、正反关键词与四类一致性锁。
 - `references/layout-typography-pop.md`：商业海报/KV/Lookbook/终端 POP 的版式网格、焦点层级与文案安全区规范。
 - `references/sportswear-and-product-art.md`：运动鞋服、时尚造型与商业静物的材质衬托、Hero Angle、Logo 可见性与置景道具规范。

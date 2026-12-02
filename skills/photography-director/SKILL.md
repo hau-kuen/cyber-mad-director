@@ -21,6 +21,7 @@ description: >-
 
 ## 模块化知识库（按需读取）
 
+- `references/footwear-and-apparel-field-guide.md`：**商业鞋服摄影实战手册**（低机位 24–28mm 防畸变与防架桥、女性短裤防走光与防多腿红线、卖点物理可视化字典、夏季 5600K 压光补光配方，**鞋服项目必读**）。
 - `references/camera-and-lens-optics.md`：画幅选择（全画幅/中画幅 6x7/大画幅 4x5）、焦段与透视畸变控制、光圈景深与快门冻结/动态模糊。
 - `references/commercial-lighting-systems.md`：棚拍硬光/柔光/轮廓光布光体系、自然光与外拍闪光灯混合、光比（Contrast Ratio）与负向补光（Negative Fill）。
 - `references/still-life-and-action-posing.md`：产品静物物理接触与高光衰减、运动/时尚模特动态张力、真实摄影质感防伪（防塑料皮肤/悬浮鞋）。

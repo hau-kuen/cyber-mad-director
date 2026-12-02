@@ -54,4 +54,4 @@ git clone https://github.com/hau-kuen/cyber-mad-director.git
 
 ---
 
-*Private repo · v0*
+*Public · v0*

@@ -1,0 +1,8 @@
+assets/*
+!assets/.gitkeep
+*.psd
+*.tif
+*.mov
+*.mp4
+.DS_Store
+Thumbs.db

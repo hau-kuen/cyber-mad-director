@@ -13,3 +13,7 @@
 
 - `bathroom-lover-recognition.md`：洗手间隔间，看见爱人（v1，七镜，已复盘为反面案例）
 - `bathroom-lover-recognition-v2.md`：同题复盘 + 重新设计（九镜，机位/表演/提示词架构/流程改进）——优先参考
+
+## 说明
+
+这两条都是成人亲密题材的文本分镜，只作为方法案例，不是默认题材。v1 是已经拍过并复盘的反面案例；v2 是尚未实拍的首选参考。v2 正文超过 20000 个 Unicode 字符，不要作为 haukuen-CANVAS 的 Skill 附属文件导入。

@@ -48,4 +48,10 @@ git clone https://github.com/hau-kuen/cyber-mad-director.git
 
 ---
 
+## 可加载技能
+
+[`skills/电影导演/`](skills/电影导演/) 是可直接加载的电影感分镜与提示词 skill（Hermes / Claude / GPT 等）。入口是 [`skills/电影导演/SKILL.md`](skills/电影导演/SKILL.md)。
+
+---
+
 *Private repo · v0*

@@ -22,6 +22,7 @@
 | **鞋底翻起占满画面，遮挡鞋面网布与侧面 Logo** | 镜头过低过仰（>30°），被迫从底部仰视鞋底 | `photography-director` | 强制锁死 **外侧 3/4 完整侧面轮廓（`full lateral profile`）**，减少仰角，让中底切面、足弓包覆与鞋面网布占视觉主角 |
 | **广角拉长鞋头变形（像船尖）** | 焦段 <20mm 或把主鞋放在画面最底角边缘吃广角桶形拉伸 | `photography-director` | 焦段收敛到 **24mm–28mm**，主鞋放**下 1/3 偏左/中位置**，远离画幅死角 |
 | **纯文生图画错真实 SKU 细节与 Logo** | 试图靠纯 Prompt 还原精确商用货号结构 | `production-qa` | 立刻切入**两段式生产 SOP**：Stage 1 锁构图/光影/安全区底图 → Stage 2 用真实白底多角度 SKU 图通过编辑模型/Kontext/Inpaint 换品并重打接触影 |
+| **喂入产品白底图后，户外场景被拖成棚拍白背景** | 在 Midjourney 里把白底产品图错放进了 **Image Prompt（`--iw`）槽**，而非 **Omni Reference（`--oref`）槽** | `production-qa` | 产品白底图严格只放 `--oref`（`--ow 150–250`）；`Image Prompt` 槽只放带真实场景构图的骨架图（`--iw 1.2–1.6`） |
 
 ---
 

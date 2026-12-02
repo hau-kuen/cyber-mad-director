@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "sample-running-shoe-campaign-01",
+  "produced_by": "production-qa",
+  "upstream_refs": [
+    {
+      "schema_type": "visual-bible",
+      "ref_id": "sample-running-shoe-campaign-01",
+      "path": "evaluation/samples/running-shoe-campaign/visual-bible.json"
+    },
+    {
+      "schema_type": "photography-plan",
+      "ref_id": "sample-running-shoe-campaign-01",
+      "path": "evaluation/samples/running-shoe-campaign/photography-plan.json"
+    }
+  ],
+  "target_model": "midjourney-v7",
+  "global_locks": {
+    "style_lock": "Cool-neutral pre-dawn urban realism, 60% wet dark grey asphalt, 30% matte charcoal, 10% electric orange accent, natural specular roll-off",
+    "product_lock": "AERO-CARBON 01 running shoe with electric orange engineered mesh upper, sculpted thick white nitrogen-foam midsole, exposed lateral carbon plate window, crisp lateral brand mark",
+    "character_lock": "Endurance runner lower legs only, lean calf muscles, matte charcoal compression socks",
+    "texture_lock": "Open-cell midsole foam micro-pores, rough wet asphalt aggregate, natural calf skin pores and subtle sweat sheen, tight physical contact shadow"
+  },
+  "items": [
+    {
+      "id": "img-kv-hero",
+      "source_frame_or_shot_id": "frame-kv-hero",
+      "aspect_ratio": "16:9",
+      "prompt": "Full-frame 35mm camera, 35mm lens at ground level 8cm height, 8-degree upward angle, 1.1m distance. Placed at lower-left rule-of-thirds, an endurance runner's right foot in an electric orange and matte charcoal AERO-CARBON 01 running shoe lands forefoot-first on a damp white zebra crosswalk stripe over dark wet asphalt, heel lifting mid-push-off, slicing a thin film of rainwater cleanly into two low symmetric diagonal spray lines without obscuring the shoe sole or lateral logo. Matte charcoal compression sock and lean calf muscle entering from upper-left. Upper-right 35% of frame is clean, out-of-focus cool grey wet asphalt negative space reserved for typography. Mixed lighting: cool overcast pre-dawn sky ambient darkened 1.5 stops, balanced by a 45-degree front-left strobe with standard reflector freezing water droplets at 1/2500s, black negative fill flag on the right carving midsole depth, low rear rim strobe outlining water spray. Tight dark contact shadow beneath forefoot rubber lugs.",
+      "negative_prompt": "cyberpunk neon, purple magenta glow, floating shoe, missing contact shadow, airbrushed skin, plastic sheen, extra logos, garbled text, water splash covering shoe side, wide crop",
+      "model_parameters": {
+        "ar": "16:9",
+        "stylize": 150,
+        "raw": true
+      },
+      "reference_bindings": [
+        {
+          "asset_id": "ref-shoe-aero-carbon-01",
+          "binding_mode": "product_identity",
+          "weight_hint": "high"
+        }
+      ],
+      "execution_notes": "Must preserve upper-right negative space for headline and brand logo; inspect water spray height in Visual QA."
+    },
+    {
+      "id": "img-social-vertical",
+      "source_frame_or_shot_id": "frame-social-vertical",
+      "aspect_ratio": "9:16",
+      "prompt": "Full-frame 35mm camera, 50mm lens at 20cm height, slight 5-degree upward tilt, 1.6m distance. Mid-stride action on a damp pre-dawn concrete pedestrian overpass ramp, lower 55% showing both legs in matte charcoal compression socks and electric orange AERO-CARBON 01 running shoes, left forefoot pushing off wet textured concrete while right foot drives forward. Upper 25% of frame is clean, smooth light-grey concrete parapet negative space for vertical poster title. 45-degree right octabox strobe with grid illuminating engineered mesh weave and exposed carbon plate window, cool ambient sky fill, left rim strobe separating heel contour.",
+      "negative_prompt": "cyberpunk neon, studio seamless backdrop, airbrushed skin, floating feet, garbled text",
+      "model_parameters": {
+        "ar": "9:16",
+        "stylize": 150,
+        "raw": true
+      },
+      "reference_bindings": [
+        {
+          "asset_id": "ref-shoe-aero-carbon-01",
+          "binding_mode": "product_identity",
+          "weight_hint": "high"
+        }
+      ]
+    }
+  ]
+}

@@ -1,13 +1,13 @@
 # 给其他 AI 加载
 
-本仓库以技能包方式供其他 Agent 调用。入口永远是 [`skills/电影导演/SKILL.md`](../skills/电影导演/SKILL.md)。调用时同时遵守根目录 [`AGENTS.md`](../AGENTS.md)。
+本仓库以技能包方式供其他 Agent 调用。总控入口为 [`skills/master-director/SKILL.md`](../skills/master-director/SKILL.md)，也可以单独加载专业部门 Skill（如 [`skills/photography-director/SKILL.md`](../skills/photography-director/SKILL.md) 或 [`skills/film-director/SKILL.md`](../skills/film-director/SKILL.md)）。调用时同时遵守根目录 [`AGENTS.md`](../AGENTS.md)。
 
 ## 通用步骤
 
-1. 克隆或添加本仓库为子模块、子目录均可，保持 `skills/电影导演/` 的相对结构。
-2. 把该目录注册为一条 Skill，名称与 `SKILL.md` 的 YAML `name` 一致：`电影导演`。
-3. Agent 先读 `SKILL.md`，再按步骤打开它引用的附属 Markdown，不要把整个目录无序拼进系统提示。
-4. 交付时同时给出中文分镜说明，以及符合 [`schemas/shot-sequence.schema.json`](../schemas/shot-sequence.schema.json) 的 JSON。
+1. 克隆或添加本仓库为子模块、子目录均可，保持 `core/`、`skills/` 与 `schemas/` 的相对结构。
+2. 按需注册 `skills/master-director/` 及所需部门 Skill（旧集成可继续通过 `skills/电影导演/` 兼容）。
+3. Agent 先读 `AGENTS.md` 与 `core/universal-rules.md`，再按 `core/task-routing-matrix.md` 仅打开当前任务所需的部门文档，不要把全仓无序拼进系统提示。
+4. 交付时同时给出中文专业说明、英文生成提示词，以及符合 [`schemas/`](../schemas/)（v1.0.0）的结构化 JSON（旧流程兼容 [`schemas/shot-sequence.schema.json`](../schemas/shot-sequence.schema.json)）。
 5. 生成媒体留在本地或画布里，不要写回本仓库。
 
 ## Hermes

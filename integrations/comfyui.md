@@ -1,6 +1,6 @@
 # ComfyUI 与 RunningHub
 
-本技能包输出的是提示词和结构化分镜，不是一份已经在某一台机器上跑通的 ComfyUI 工作流。把 [`schemas/shot-sequence.schema.json`](../schemas/shot-sequence.schema.json) 里的字段填进你本地已有的节点即可。
+本技能包输出的是提示词和结构化制作方案，不是一份已经在某一台机器上跑通的 ComfyUI 工作流。把 [`schemas/image-prompt.schema.json`](../schemas/image-prompt.schema.json)、[`schemas/video-prompt.schema.json`](../schemas/video-prompt.schema.json)（或 legacy [`schemas/shot-sequence.schema.json`](../schemas/shot-sequence.schema.json)）里的字段填进你本地已有的节点即可。
 
 不要从本仓库复制或编造带有具体节点 ID、模型文件名或 RunningHub 工作流 ID 的 JSON。那些值只属于你的本机或账号。
 

@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "sample-running-shoe-campaign-01",
+  "produced_by": "production-qa",
+  "upstream_refs": [
+    {
+      "schema_type": "image-prompt",
+      "ref_id": "img-kv-hero",
+      "path": "evaluation/samples/running-shoe-campaign/image-prompt.json"
+    }
+  ],
+  "review_mode": "prompt_precheck_only",
+  "iteration_round": 1,
+  "verdict": "pass",
+  "overall_score": 91,
+  "dimension_scores": {
+    "creative_quality": {
+      "score": 9.5,
+      "applicable": true,
+      "rationale": "Prompt directly executes the 'water-film slice' visual metaphor tied to wet-grip and carbon-plate propulsion."
+    },
+    "visual_quality": {
+      "score": 9.0,
+      "applicable": true,
+      "rationale": "No forbidden empty buzzwords; physical textures and negative space rules are explicitly specified."
+    },
+    "photography_craft": {
+      "score": 9.5,
+      "applicable": true,
+      "rationale": "Exact 35mm/50mm focal lengths, camera heights, 1/2500s flash sync, 4:1 contrast ratio, and negative fill are specified."
+    },
+    "brand_consistency": {
+      "score": 9.0,
+      "applicable": true,
+      "rationale": "Follows 60/30/10 cool grey, matte charcoal, and electric orange Visual Bible palette with neon explicitly negated."
+    },
+    "product_accuracy": {
+      "score": 8.5,
+      "applicable": true,
+      "rationale": "Product identity reference binding attached and water splash constrained below lateral logo, pending real rendered image inspection."
+    },
+    "production_feasibility": {
+      "score": 9.0,
+      "applicable": true,
+      "rationale": "Upper-right 35% and upper 25% typography safe zones are explicitly protected for KV and 9:16 poster layout."
+    },
+    "continuity": {
+      "score": 9.0,
+      "applicable": true,
+      "rationale": "Shared global_locks and product_identity reference binding keep KV, social vertical, and I2V start frame aligned."
+    }
+  },
+  "issues": [
+    {
+      "severity": "minor",
+      "dimension": "product_accuracy",
+      "target_id": "img-kv-hero",
+      "observation": "Currently in prompt_precheck_only mode; actual rendered shoe logo geometry and water-line height have not been visually inspected yet.",
+      "fix_instruction": "Once Midjourney v7 renders img-kv-hero, run a visual_image_review pass verifying lateral brand mark sharpness and contact shadow.",
+      "owner_department": "production-qa"
+    }
+  ],
+  "next_action": "Submit image-prompt.json to target model and return rendered images for visual_image_review."
+}

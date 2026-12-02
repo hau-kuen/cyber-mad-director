@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "sample-running-shoe-campaign-01",
+  "produced_by": "production-qa",
+  "upstream_refs": [
+    {
+      "schema_type": "visual-bible",
+      "ref_id": "sample-running-shoe-campaign-01",
+      "path": "evaluation/samples/running-shoe-campaign/visual-bible.json"
+    }
+  ],
+  "target_model": "kling",
+  "clips": [
+    {
+      "id": "clip-tvc-01-slice",
+      "source_shot_id": "shot-tvc-01",
+      "mode": "i2v_start_frame",
+      "start_frame_ref": "img-kv-hero",
+      "duration_seconds": 5,
+      "aspect_ratio": "16:9",
+      "primary_camera_move": "Slow ground-level tracking forward alongside the shoe",
+      "prompt": "Slow ground-level tracking forward alongside the runner's right foot at 8cm height. 0-1.5s: the forefoot compresses slightly onto the wet zebra crosswalk stripe as thin water film splits cleanly into two low diagonal arcs. 1.5-3.5s: heel lifts decisively as the runner drives forward, calf muscle tightening, water droplets trailing behind the heel in crisp motion. 3.5-5s: the foot clears the stripe cleanly and settles into forward stride momentum while camera maintains steady pace.",
+      "negative_prompt": "blurry shoe logo, rubbery deformed sole, neon reflections, erratic speed ramp",
+      "keep_unchanged": [
+        "Electric orange AERO-CARBON 01 shoe silhouette and lateral carbon plate window",
+        "Cool grey wet asphalt 60% background tone and pre-dawn lighting",
+        "Matte charcoal compression sock"
+      ],
+      "must_not": [
+        "Do not zoom out into a wide full-body shot",
+        "Do not splash water across the lateral brand logo",
+        "Do not distort midsole geometry during compression"
+      ],
+      "model_parameters": {
+        "cfg_scale": 0.5,
+        "mode": "pro"
+      },
+      "audio_notes": "Crisp wet rubber slap on asphalt at 0.5s followed by clean water hiss and tight breath rhythm."
+    }
+  ]
+}

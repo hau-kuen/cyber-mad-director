@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "sample-running-shoe-campaign-01",
+  "produced_by": "photography-director",
+  "upstream_refs": [
+    {
+      "schema_type": "visual-bible",
+      "ref_id": "sample-running-shoe-campaign-01",
+      "path": "evaluation/samples/running-shoe-campaign/visual-bible.json"
+    },
+    {
+      "schema_type": "art-direction",
+      "ref_id": "sample-running-shoe-campaign-01",
+      "path": "evaluation/samples/running-shoe-campaign/art-direction.json"
+    }
+  ],
+  "shoot_category": "sportswear_action",
+  "global_look_notes": "全系列保持清晨低饱和冷灰底色与高速凝冻锐度，仅靠外拍闪光灯拉出鞋身立体轮廓，拒绝后期人工假发光。",
+  "frames": [
+    {
+      "id": "frame-kv-hero",
+      "purpose": "16:9 主视觉 KV：跑鞋前掌落地切开水膜瞬间",
+      "aspect_ratio": "16:9",
+      "camera": {
+        "format": "full-frame 35mm",
+        "position": "左前方贴地机位",
+        "height": "距地面 8cm 极低机位",
+        "angle": "微仰拍 8 度",
+        "distance": "距鞋体 1.1m",
+        "focal_length_mm": 35,
+        "aperture": "f/5.6",
+        "shutter_intent": "高速闪光灯凝冻 1/2500s，水珠颗粒锐利不拖影",
+        "perspective_effect": "适度强化前掌推进纵深感同时保持鞋型轮廓不畸变"
+      },
+      "lighting": {
+        "mode": "mixed_location_strobe",
+        "key_light": "左前侧 45 度高功率外拍闪光灯配标准反光罩，压暗环境天光 1.5 档以突出电光橙鞋身",
+        "fill_or_negative_fill": "清晨漫反射天光作自然微弱补光，右侧放便携吸光黑旗保留中底立体阴影",
+        "rim_or_accent": "后侧低角度裸灯逆光勾勒水花边缘与小腿肌肉轮廓",
+        "modifiers": ["标准反光罩", "吸光黑旗"],
+        "contrast_ratio": "4:1",
+        "color_temperature_notes": "环境 6200K 冷灰清晨 vs 闪光灯 5500K 中性白"
+      },
+      "composition": "跑鞋位于画幅左下三分交点，向右下前冲；右上角保留大面积虚化冷灰湿润路面负空间。",
+      "subject_direction": "跑者右脚前掌正压在白色斑马线边缘，后跟微抬准备蹬伸，水膜向两侧切开成低矮干净的斜线，脚踝肌腱绷紧。",
+      "authenticity_controls": [
+        "鞋底橡胶颗粒与柏油路面产生真实深邃接触阴影",
+        "小腿皮肤可见细微汗毛与微湿反光",
+        "中底发泡微孔与提花网眼清晰无塑料涂抹感"
+      ]
+    },
+    {
+      "id": "frame-social-vertical",
+      "purpose": "9:16 竖屏社交海报：天桥坡道蹬地发力瞬间",
+      "aspect_ratio": "9:16",
+      "camera": {
+        "format": "full-frame 35mm",
+        "position": "斜前方侧低机位",
+        "height": "距地面 20cm",
+        "angle": "平视略仰 5 度",
+        "distance": "1.6m",
+        "focal_length_mm": 50,
+        "aperture": "f/4",
+        "shutter_intent": "1/2000s 凝冻动态",
+        "perspective_effect": "标准透视真实还原双脚前后步态间距"
+      },
+      "lighting": {
+        "mode": "mixed_location_strobe",
+        "key_light": "右侧 45 度八角柔光箱外拍灯照亮鞋面网布纹理",
+        "fill_or_negative_fill": "环境冷天光补暗部",
+        "rim_or_accent": "左侧低位轮廓灯分离鞋跟弧线",
+        "modifiers": ["90cm 八角柔光箱", "蜂巢"],
+        "contrast_ratio": "3:1"
+      },
+      "composition": "中下部 55% 展示双脚交叉蹬地步态，上部 25% 预留干净浅灰混凝土护栏背景作标题安全区。",
+      "subject_direction": "左脚前掌蹬离湿润混凝土坡道瞬间，右脚向前跨出，双腿发力真实自然，不看镜头。",
+      "authenticity_controls": [
+        "压缩袜织物纹理与皮肤褶皱真实",
+        "湿润混凝土表面粗糙颗粒可见"
+      ]
+    }
+  ]
+}

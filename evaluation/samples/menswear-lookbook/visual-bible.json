@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "sample-menswear-lookbook-02",
+  "produced_by": "art-director",
+  "upstream_refs": [
+    {
+      "schema_type": "creative-brief",
+      "ref_id": "sample-menswear-lookbook-02",
+      "path": "evaluation/samples/menswear-lookbook/creative-brief.json"
+    }
+  ],
+  "visual_concept": "午后建筑阴影与柔和漫射天光中的宽松亚麻垂坠秩序",
+  "color_system": {
+    "palette": [
+      {
+        "name": "浅灰清水混凝土",
+        "hex": "#C8C6C1",
+        "role": "background",
+        "ratio_hint": "60%",
+        "usage": "现代美术馆外廊、石材台阶与画册排版留白"
+      },
+      {
+        "name": "暖石灰风衣",
+        "hex": "#A9A49A",
+        "role": "primary",
+        "ratio_hint": "30%",
+        "usage": "主推亚麻混纺风衣与内搭针织"
+      },
+      {
+        "name": "深鼠尾草灰",
+        "hex": "#4E5550",
+        "role": "secondary",
+        "ratio_hint": "10%",
+        "usage": "阔腿西裤与极简皮质乐福鞋"
+      },
+      {
+        "name": "高饱和荧光色",
+        "hex": "#00FF66",
+        "role": "forbidden",
+        "ratio_hint": "0%",
+        "usage": "严禁出现"
+      }
+    ],
+    "grading_direction": "低饱和中性偏暖中间调，保留亚麻经纬纹理与自然肤色，暗部不死黑。",
+    "contrast_and_saturation": "低反差柔和影调，突出面料层次。"
+  },
+  "visual_keywords": [
+    "亚麻混纺自然垂坠褶皱",
+    "中画幅胶片平缓焦外",
+    "建筑连廊漫反射天光",
+    "人物迈步中的松弛重心"
+  ],
+  "anti_keywords": [
+    "影楼纯白棚拍僵硬站姿",
+    "过度磨皮假脸",
+    "紧身西装质感"
+  ],
+  "consistency_locks": {
+    "brand_identity_rules": ["画册边缘保留 10% 出血留白，不裁切人物头顶与鞋尖"],
+    "product_locks": ["保持单排扣风衣宽松廓形与隐藏门襟"],
+    "character_locks": ["30 岁左右东亚男性模特，自然短黑发微乱，无浓妆"],
+    "environment_locks": ["无行人干扰的浅灰清水混凝土建筑外廊"]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "sample-running-shoe-campaign-01",
+  "produced_by": "art-director",
+  "upstream_refs": [
+    {
+      "schema_type": "visual-bible",
+      "ref_id": "sample-running-shoe-campaign-01",
+      "path": "evaluation/samples/running-shoe-campaign/visual-bible.json"
+    }
+  ],
+  "composition_and_layout": {
+    "grid_strategy": "16:9 横幅左下三分偏置，主体鞋履与小腿占画幅左中 48%，右上保留干净冷灰路面纵深负空间。",
+    "focal_hierarchy": [
+      "第一眼：电光橙跑鞋前掌落地切开水膜的瞬间",
+      "第二眼：右上角反白主标题与品牌 Logo 安全区",
+      "第三眼：中底碳板窗口纹理与斑马线粗糙柏油质感"
+    ],
+    "safe_zones": [
+      "右上角 35% 宽度 x 30% 高度：低纹理冷灰湿润沥青虚化负空间，专供主标题与 Logo 排版，严禁出现飞溅水花或高反差斑马线。"
+    ],
+    "typography_direction": "无衬线窄体粗黑体（Bold Condensed Sans），干净克制，不加发光描边。"
+  },
+  "styling_and_wardrobe": {
+    "casting_vibe": "线条紧致的耐力跑者小腿肌群，真实运动肤质",
+    "garment_silhouettes": ["雾面炭黑高弹压缩袜", "哑光黑色竞速短裤下摆边缘"],
+    "fabrics_and_fit": "紧身哑光功能面料，无反光印花干扰"
+  },
+  "set_and_props": {
+    "environment_type": "城市清晨空旷柏油斑马线实景",
+    "surfaces_and_backdrops": ["微湿深灰粗颗粒沥青路面", "略带磨损痕迹的白色斑马线漆面"],
+    "key_props": ["极薄地表水膜", "向两侧对称切开的细碎水线"],
+    "spatial_depth_elements": ["前景虚化路面颗粒", "中景锐利鞋体", "远景清晨低饱和建筑轮廓虚化"]
+  },
+  "product_presentation": {
+    "hero_angle": "外侧 3/4 低机位前侧视角，完整展示鞋头流线、外侧主 Logo 与中底碳板外露窗口",
+    "non_negotiable_details": [
+      "前掌橡胶大底咬花与地面紧实接触并产生接触阴影",
+      "中底发泡微孔质感与碳板编织纹清晰",
+      "鞋带系法紧凑不散落遮挡鞋面"
+    ],
+    "logo_visibility_rule": "外侧品牌标位于受光面中央，完整不被水花和鞋带遮挡。",
+    "texture_emphasis": "工程网布编织孔隙 + 哑光碳板 + 湿润橡胶对比"
+  }
+}

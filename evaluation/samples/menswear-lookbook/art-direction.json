@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "sample-menswear-lookbook-02",
+  "produced_by": "art-director",
+  "upstream_refs": [
+    {
+      "schema_type": "visual-bible",
+      "ref_id": "sample-menswear-lookbook-02",
+      "path": "evaluation/samples/menswear-lookbook/visual-bible.json"
+    }
+  ],
+  "composition_and_layout": {
+    "grid_strategy": "3:4 竖幅 Lookbook 构图，上下各留 8% 出血安全边距，全身居中略偏左。",
+    "focal_hierarchy": [
+      "第一眼：风衣整体廓形与肩线垂坠感",
+      "第二眼：模特松弛迈步的姿态",
+      "第三眼：裤脚与鞋履搭配关系"
+    ],
+    "safe_zones": [
+      "右上角 25% 宽度 x 15% 高度：均匀混凝土墙面负空间，用于放置 Look 编号与款式名。"
+    ],
+    "typography_direction": "极细无衬线等宽编号字体。"
+  },
+  "styling_and_wardrobe": {
+    "casting_vibe": "松弛沉稳的建筑师气质，不刻意看镜头摆冷漠脸",
+    "garment_silhouettes": ["落肩宽松过膝风衣", "直筒阔腿垂坠西裤"],
+    "fabrics_and_fit": "轻薄挺括亚麻混纺，保留自然微皱纹理",
+    "hair_and_makeup": "素颜干净肤质，自然微风吹动发丝",
+    "footwear_and_accessories": "深棕哑光皮质乐福鞋，无多余金属饰品"
+  },
+  "set_and_props": {
+    "environment_type": "现代美术馆室外混凝土连廊",
+    "surfaces_and_backdrops": ["浅灰清水混凝土墙面", "浅色细磨石材地面"],
+    "spatial_depth_elements": ["前景连廊立柱边缘", "中景人物", "后景延伸走廊纵深"]
+  },
+  "product_presentation": {
+    "hero_angle": "正面微侧 20 度行进全身视角，完整展示风衣门襟与下摆摆动",
+    "non_negotiable_details": ["衣长到膝下", "袖口自然微堆", "双脚鞋履完整入画"],
+    "texture_emphasis": "亚麻混纺粗糙细腻交织的哑光纹理"
+  }
+}

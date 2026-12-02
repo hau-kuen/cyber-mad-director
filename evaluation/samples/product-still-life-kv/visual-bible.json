@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "sample-still-life-kv-03",
+  "produced_by": "art-director",
+  "upstream_refs": [
+    {
+      "schema_type": "creative-brief",
+      "ref_id": "sample-still-life-kv-03",
+      "path": "evaluation/samples/product-still-life-kv/creative-brief.json"
+    }
+  ],
+  "visual_concept": "深灰玄武岩台面上精密金属与柔和羊皮的条形高光雕塑感",
+  "color_system": {
+    "palette": [
+      {
+        "name": "哑光深岩灰",
+        "hex": "#2A2C2E",
+        "role": "background",
+        "ratio_hint": "65%",
+        "usage": "无缝梯度背景与粗砺玄武岩台面"
+      },
+      {
+        "name": "钛灰阳极氧化铝",
+        "hex": "#8B8E92",
+        "role": "primary",
+        "ratio_hint": "25%",
+        "usage": "耳机金属外壳与头梁结构"
+      },
+      {
+        "name": "浅岩羊皮灰",
+        "hex": "#B7B5B0",
+        "role": "secondary",
+        "ratio_hint": "10%",
+        "usage": "小羊皮耳罩"
+      },
+      {
+        "name": "赛博蓝紫光",
+        "hex": "#5E2BFF",
+        "role": "forbidden",
+        "ratio_hint": "0%",
+        "usage": "严禁廉价数码蓝紫灯效"
+      }
+    ],
+    "grading_direction": "中性冷灰调，金属高光条干净锐利不过曝，深色背景保持均匀微弱渐变不出现色带断层。",
+    "contrast_and_saturation": "极低饱和度，靠黑白灰明度差与材质粗糙度对比制造高级质感。"
+  },
+  "visual_keywords": [
+    "条形柔光箱拉丝金属高光带",
+    "粗砺玄武岩台面与精密金属对比",
+    "小羊皮细微毛孔纹理",
+    "紧凑深邃接触阴影"
+  ],
+  "anti_keywords": [
+    "悬浮爆炸拆解",
+    "蓝紫科幻光环",
+    "塑料感过强反光"
+  ],
+  "consistency_locks": {
+    "brand_identity_rules": ["左侧 35% 留纯正均匀深灰渐变负空间放置产品型号文字"],
+    "product_locks": ["保持无螺丝极简转轴结构，不得多出按键或发光灯带"],
+    "environment_locks": ["深灰哑光玄武岩石板台面配无缝梯度背景"]
+  }
+}

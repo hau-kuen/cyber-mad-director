@@ -22,6 +22,8 @@ description: >-
 - `references/micro-expressions.md`：微表情与 FACS 局部流露库（涉及面部特写/情绪流露必读）
 - `references/prompt-blocks.md`：模块化提示词块（机位词汇、构图卡位、视线、动机光、Keyframe 与 I2V 节拍模板、反模式清单）
 - `references/workflow.md`：锁定角色 → 逐机位静态关键帧 → 5–8s I2V → 挑条 → 后期声音流程
+- `references/editing-and-continuity.md`：剪辑节奏（电影呼吸 vs TVC 节拍点）、180° 轴线、动作顺接与连贯性控制
+- `references/narrative-structure.md`：叙事电影四段弧线与 15s/30s 商业 TVC 黄金结构
 - `references/sound.md`：同期声、混音响度与 H.264 交付规范
 - `references/agent-contract.md`：legacy v0 `shot-sequence.schema.json` 兼容约定
 - `examples/`：完整文本分镜与实战复盘案例（`bathroom-lover-recognition-v2.md` 超过 20,000 字符，勿导入 CANVAS 用户 Skill）

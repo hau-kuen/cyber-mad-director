@@ -11,8 +11,12 @@
 - **总控入口**：[`skills/master-director/SKILL.md`](skills/master-director/SKILL.md)
 - **通用底层规则**：[`core/universal-rules.md`](core/universal-rules.md)
 - **任务路由矩阵**：[`core/task-routing-matrix.md`](core/task-routing-matrix.md)
-- **电影导演部门（已完成规范迁移）**：[`skills/film-director/SKILL.md`](skills/film-director/SKILL.md)（原 `skills/电影导演/` 保留兼容指针）
+- **01 创意总监部门**：[`skills/creative-director/SKILL.md`](skills/creative-director/SKILL.md)
+- **02 美术指导部门**：[`skills/art-director/SKILL.md`](skills/art-director/SKILL.md)
+- **03 商业摄影部门**：[`skills/photography-director/SKILL.md`](skills/photography-director/SKILL.md)
+- **04 电影导演部门**：[`skills/film-director/SKILL.md`](skills/film-director/SKILL.md)（原 `skills/电影导演/` 保留兼容指针）
 - **结构化 Schema（v1.0.0）**：[`schemas/`](schemas/)（同时保留 v0 兼容 [`schemas/shot-sequence.schema.json`](schemas/shot-sequence.schema.json)）
+- **样例与校验**：[`evaluation/validate_schemas.py`](evaluation/validate_schemas.py) 与 [`evaluation/samples/`](evaluation/samples/)
 - **外部平台对接**：[`integrations/`](integrations/)（Codex / Claude Code / Hermes / ComfyUI / RunningHub / `haukuen-CANVAS`）
 
 ## 加载顺序（渐进式加载，禁止一次吞全仓）

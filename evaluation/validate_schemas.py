@@ -83,14 +83,45 @@ def main() -> int:
                 errors.append(f"{path.name}: broken $ref '{ref}'")
 
     jsonschema_checked = False
+    sample_count = 0
     try:
         from jsonschema import Draft202012Validator  # type: ignore
+        from referencing import Registry, Resource  # type: ignore
+        from referencing.jsonschema import DRAFT202012  # type: ignore
 
         for name, data in loaded.items():
             try:
                 Draft202012Validator.check_schema(data)
             except Exception as exc:
                 errors.append(f"{name}: Draft202012 meta-schema error ({exc})")
+
+        resources = []
+        for name, data in loaded.items():
+            res = Resource.from_contents(data, default_specification=DRAFT202012)
+            resources.append((name, res))
+            if "$id" in data:
+                resources.append((data["$id"], res))
+        registry = Registry().with_resources(resources)
+
+        samples_dir = ROOT / "evaluation" / "samples"
+        if samples_dir.exists():
+            for sample_path in sorted(samples_dir.rglob("*.json")):
+                schema_name = f"{sample_path.stem}.schema.json"
+                if schema_name not in loaded:
+                    errors.append(f"{sample_path.relative_to(ROOT)}: no matching schema '{schema_name}'")
+                    continue
+                try:
+                    payload = json.loads(sample_path.read_text(encoding="utf-8"))
+                except Exception as exc:
+                    errors.append(f"{sample_path.relative_to(ROOT)}: invalid JSON ({exc})")
+                    continue
+                validator = Draft202012Validator(loaded[schema_name], registry=registry)
+                sample_errors = sorted(validator.iter_errors(payload), key=lambda e: list(e.path))
+                for err in sample_errors:
+                    loc = ".".join(str(p) for p in err.path) or "<root>"
+                    errors.append(f"{sample_path.relative_to(ROOT)} [{loc}]: {err.message}")
+                sample_count += 1
+
         jsonschema_checked = True
     except ImportError:
         pass
@@ -102,7 +133,7 @@ def main() -> int:
         return 1
 
     mode = "syntax + $ref + Draft202012Validator" if jsonschema_checked else "syntax + $ref (jsonschema not installed)"
-    print(f"OK: {len(loaded)} schemas validated ({mode})")
+    print(f"OK: {len(loaded)} schemas validated ({mode}), {sample_count} sample payloads validated")
     for name in sorted(loaded):
         print(f"  - schemas/{name}")
     return 0

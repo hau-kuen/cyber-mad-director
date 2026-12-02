@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "sample-running-shoe-campaign-01",
+  "produced_by": "master-director",
+  "title": "AERO-CARBON 01 旗舰竞速跑鞋上市 Campaign",
+  "brand": {
+    "name": "VELOSTRIDE",
+    "category": "专业运动跑鞋",
+    "positioning": "城市严肃跑者的高效率竞速装备",
+    "tone": ["克制硬核", "物理真实", "都市清晨秩序感"]
+  },
+  "product": {
+    "name": "AERO-CARBON 01",
+    "sku_or_variant": "电光橙/雾面炭黑配色",
+    "key_features": [
+      "全掌铲型碳纤维推进板",
+      "超临界氮气发泡中底",
+      "湿滑柏油路面高抓地橡胶大底"
+    ],
+    "hero_details_to_preserve": [
+      "外侧斜向立体品牌标",
+      "中底侧墙碳板外露窗口纹理",
+      "单层工程提花网布透气孔隙"
+    ]
+  },
+  "domain": "commercial_campaign",
+  "workflow_tier": "L3_full",
+  "selected_departments": [
+    "creative-director",
+    "art-director",
+    "photography-director",
+    "film-director",
+    "production-qa"
+  ],
+  "mode_switches": {
+    "lighting_mode": "commercial_mixed",
+    "film_mode": "commercial_tvc"
+  },
+  "objective": "在新品上市首月建立“湿滑城市清晨依然稳准推进”的硬核口碑，同时产出户外主视觉 KV 与电商详情核心画面。",
+  "target_audience": "25-38 岁一线城市晨跑与半马/全马训练跑者",
+  "channels": ["品牌官网 Hero", "一二线城市地铁灯箱", "小红书/抖音竖屏海报", "电商详情页"],
+  "deliverables": [
+    {
+      "id": "deliv-kv-01",
+      "type": "key_visual",
+      "aspect_ratio": "16:9",
+      "count": 1,
+      "target_models": ["midjourney-v7", "flux-pro"]
+    },
+    {
+      "id": "deliv-social-01",
+      "type": "social_poster",
+      "aspect_ratio": "9:16",
+      "count": 2,
+      "target_models": ["midjourney-v7"]
+    }
+  ],
+  "constraints": [
+    "禁止荧光霓虹夜跑赛博套路",
+    "主视觉右上角必须保留 Logo 与 Slogan 排版负空间"
+  ]
+}

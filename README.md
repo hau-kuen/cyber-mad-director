@@ -13,10 +13,10 @@
 ```text
 用户自然语言需求
    └─► Master Director（按 L1 轻量 / L2 标准 / L3 完整自动裁剪流程）
-         ├─► 01. Creative Director     ── creative_concept.json      （P1 建设中）
-         ├─► 02. Art Director          ── visual_bible / art_direction（P1 建设中）
-         ├─► 03. Photography Director  ── photography_plan.json      （P1 建设中）
-         ├─► 04. Film Director         ── storyboard / shot_list     （已就绪，升级自原电影导演）
+         ├─► 01. Creative Director     ── creative_concept.json      （✅ 已就绪）
+         ├─► 02. Art Director          ── visual_bible / art_direction（✅ 已就绪）
+         ├─► 03. Photography Director  ── photography_plan.json      （✅ 已就绪）
+         ├─► 04. Film Director         ── storyboard / shot_list     （✅ 已就绪，升级自原电影导演）
          └─► 05. Production & QA       ── image/video_prompt + visual_qa（P2 建设中）
 ```
 
@@ -25,13 +25,13 @@
 
 ---
 
-## 当前演进状态（P0 已完成）
+## 当前演进状态（P1 已完成）
 
 | 阶段 | 内容 | 状态 |
 | :--- | :--- | :---: |
 | **P0 基础架构** | 通用规则与路由矩阵（`core/`）、`master-director` 总控入口、`film-director` 规范迁移与旧路径兼容、11 个版本化 JSON Schema + 校验脚本 | ✅ 已完成 |
-| **P1 商业核心部门** | `creative-director`、`art-director`、`photography-director` 专业知识库与 `film-director` 剪辑/叙事补强 | ⏳ 下一阶段 |
-| **P2 制作与 Visual QA** | `production-qa` 多模型适配层（MJ/FLUX/GPT Image/Kling/Veo/ComfyUI）、七维看图审稿闭环、CANVAS 精简版更新 | ⏳ 待启动 |
+| **P1 商业核心部门** | `creative-director`、`art-director`、`photography-director` 专业知识库、`film-director` 剪辑/叙事补强，及 3 类商业 JSON 样例校验 | ✅ 已完成 |
+| **P2 制作与 Visual QA** | `production-qa` 多模型适配层（MJ/FLUX/GPT Image/Kling/Veo/ComfyUI）、七维看图审稿闭环、CANVAS 精简版更新 | ⏳ 下一阶段 |
 | **P3 案例与评测** | 商业鞋服/静物/Lookbook/TVC 真实案例库、标准化 Benchmark 测试集 | ⏳ 待启动 |
 
 ---
@@ -43,10 +43,13 @@
 | [`AGENTS.md`](AGENTS.md) | 给其他 AI / Agent 的调用总纲与加载顺序 |
 | [`core/`](core/) | 全系统通用红线（`universal-rules.md`）与 L1/L2/L3 路由矩阵（`task-routing-matrix.md`） |
 | [`skills/master-director/`](skills/master-director/) | 总控调度入口与 6 类高频场景工作流预设 |
+| [`skills/creative-director/`](skills/creative-director/) | 01 创意总监部门（品牌定位、消费者洞察、Campaign 视觉隐喻、商业评估） |
+| [`skills/art-director/`](skills/art-director/) | 02 美术指导部门（Visual Bible 色彩锁、版式安全区、鞋服与静物美术规范） |
+| [`skills/photography-director/`](skills/photography-director/) | 03 商业摄影部门（画幅焦段透视、自然光与棚拍布光、静物与运动姿态防伪） |
 | [`skills/film-director/`](skills/film-director/) | 04 电影导演部门（规范分层 `references/` + `examples/`，完整继承原电影导演资产） |
 | [`skills/电影导演/`](skills/%E7%94%B5%E5%BD%B1%E5%AF%BC%E6%BC%94/) | 过渡兼容入口（指向 `skills/film-director/`，保证旧集成不断裂） |
 | [`schemas/`](schemas/) | 11 个 v1.0.0 版本化 JSON Schema + legacy v0 `shot-sequence.schema.json` |
-| [`evaluation/`](evaluation/) | Schema 校验脚本（`validate_schemas.py`）与后续评测集 |
+| [`evaluation/`](evaluation/) | Schema 校验脚本（`validate_schemas.py`）与商业端到端 JSON 样例（`samples/`） |
 | [`integrations/`](integrations/) | Codex / Claude Code / Hermes / ComfyUI / RunningHub / `haukuen-CANVAS` 对接说明 |
 | [`cases/`](cases/) | 跨部门商业案例与分镜复盘入口 |
 

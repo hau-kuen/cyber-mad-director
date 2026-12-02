@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "sample-running-shoe-campaign-01",
+  "produced_by": "creative-director",
+  "upstream_refs": [
+    {
+      "schema_type": "creative-brief",
+      "ref_id": "sample-running-shoe-campaign-01",
+      "path": "evaluation/samples/running-shoe-campaign/creative-brief.json"
+    }
+  ],
+  "brand_diagnosis": {
+    "positioning": "服务都市严肃跑者的实用竞速工具，不卖空洞口号。",
+    "differentiation_gap": "竞品普遍在黑夜荧光赛道拍汗水特写，忽略了城市跑者清晨在湿滑柏油路、斑马线与水泥坡道上的真实抓地焦虑。",
+    "competitor_cliches_to_avoid": [
+      "黑暗背景配紫蓝霓虹光效",
+      "抽象能量粒子与火焰特效",
+      "“突破极限/超越自我”空洞文案"
+    ]
+  },
+  "consumer_insight": "工作日清晨只有 40 分钟窗口期的严肃跑者，最怕雨后湿滑路面打滑打断配速；他们需要一双上脚就能稳稳切开水膜、把清晨混乱变成可控节奏的鞋。",
+  "core_proposition": "湿滑清晨，稳准推进每一步。",
+  "concept_options": [
+    {
+      "id": "concept-wet-slice",
+      "name": "水膜切割线",
+      "big_idea": "用跑鞋落地瞬间切开湿润路面的干净水线，把“碳板推进+湿滑抓地”变成一眼可见的物理奇观。",
+      "visual_metaphor": "雨后刚停雨的浅灰斑马线上，前掌落地压出极短形变，水花被橡胶咬花向两侧切开成对称斜线。",
+      "tagline_candidates": ["切开水膜，配速不停。", "湿滑之上，自有秩序。"],
+      "campaign_extension": [
+        "Hero KV：低机位冻结斑马线切水瞬间",
+        "Product Macro：中底碳板外露窗口与大底咬花微距",
+        "Social 9:16：清晨 06:15 城市天桥蹬地发力竖屏"
+      ],
+      "commercial_assessment": {
+        "memorability": "高：贴地切水动态具有强物理冲击力，信息流划过 1.5 秒即可识别。",
+        "differentiation": "高：冷灰清晨实景与单点电光橙鞋身形成强对比，完全避开夜跑霓虹套路。",
+        "conversion_relevance": "高：直接证明湿滑抓地与前掌推进两大购买理由。",
+        "execution_feasibility": "中高：AI 出图需锁定鞋体侧颜参考图并控制水花形态不过度夸张。",
+        "risks": ["水花过大可能遮挡鞋底纹理或品牌外侧标，需在拍摄与 QA 阶段严格控制。"]
+      }
+    },
+    {
+      "id": "concept-morning-grid",
+      "name": "06:15 城市几何",
+      "big_idea": "把清晨空旷城市建筑线条当成跑道刻度，跑者与鞋成为唯一高速穿行的暖色锚点。",
+      "visual_metaphor": "高架桥下冷灰混凝土柱列构成精确节拍，跑者跨步穿过斜射晨光带，鞋身电光橙在光柱里点亮。",
+      "tagline_candidates": ["清晨六点一刻，节奏归你。"],
+      "campaign_extension": [
+        "Hero KV：建筑柱列透视中景抓拍",
+        "Lookbook 延展：城市通勤与晨跑切换组图"
+      ],
+      "commercial_assessment": {
+        "memorability": "中高：建筑几何秩序感强，但产品物理卖点展示不如方案一直接。",
+        "differentiation": "中：城市建筑跑者题材仍有部分高端竞品使用。",
+        "conversion_relevance": "中：偏品牌态度与生活方式，对碳板和抓地力说明较弱。",
+        "execution_feasibility": "高：中景与远景对鞋体细节变形容错率相对更高。",
+        "risks": ["主体占比过小可能导致灯箱远看时产品不够突出。"]
+      }
+    }
+  ],
+  "recommended_concept_id": "concept-wet-slice",
+  "recommendation_rationale": "首发新品需要同时打品牌辨识度与核心功能转化，“水膜切割线”能在一帧内同时讲清抓地力与推进力。"
+}

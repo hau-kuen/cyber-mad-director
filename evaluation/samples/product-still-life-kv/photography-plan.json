@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "sample-still-life-kv-03",
+  "produced_by": "photography-director",
+  "upstream_refs": [
+    {
+      "schema_type": "visual-bible",
+      "ref_id": "sample-still-life-kv-03",
+      "path": "evaluation/samples/product-still-life-kv/visual-bible.json"
+    },
+    {
+      "schema_type": "art-direction",
+      "ref_id": "sample-still-life-kv-03",
+      "path": "evaluation/samples/product-still-life-kv/art-direction.json"
+    }
+  ],
+  "shoot_category": "product_still_life",
+  "frames": [
+    {
+      "id": "frame-still-hero",
+      "purpose": "16:9 精密静物主 KV：玄武岩台面上的金属与羊皮质感",
+      "aspect_ratio": "16:9",
+      "camera": {
+        "format": "medium format 6x7",
+        "position": "正面偏左微仰机位",
+        "height": "与耳罩中心略低 3cm",
+        "angle": "平视",
+        "distance": "1.4m",
+        "focal_length_mm": 110,
+        "aperture": "f/11",
+        "shutter_intent": "棚拍闪光灯全焦面锁定",
+        "perspective_effect": "110mm 微距中长焦消除耳罩与头梁透视变形，保持工业设计精确比例"
+      },
+      "lighting": {
+        "mode": "studio",
+        "key_light": "右上方 45 度 30x120cm 条形柔光箱配硫酸纸漫射屏，在钛灰金属耳罩与头梁上拉出连续顺滑的渐变高光带",
+        "fill_or_negative_fill": "左侧放置高密度吸光黑旗，在耳机暗侧形成深邃轮廓；下方用小块白色反光卡轻补羊皮耳罩暗部纹理",
+        "rim_or_accent": "后方低位束光筒配蜂巢，在深灰渐变背景右后方打出一道克制的圆形光晕分离产品轮廓",
+        "modifiers": ["30x120cm 条形柔光箱", "硫酸纸漫射屏", "吸光黑旗", "束光筒蜂巢"],
+        "contrast_ratio": "4:1",
+        "color_temperature_notes": "统一 5500K 标准日光色温，保证钛灰金属零偏色"
+      },
+      "composition": "耳机稳稳倚靠在玄武岩石板切面上处于画幅右中三分区域，左侧 35% 保持纯净渐变暗灰。",
+      "subject_direction": "耳机呈自然微张状态斜靠石板，底部耳罩与石材表面形成紧凑深邃的物理接触阴影，绝无悬浮感。",
+      "authenticity_controls": [
+        "拉丝金属细微同心圆纹路清晰",
+        "小羊皮耳罩自然微褶与毛孔质感真实",
+        "玄武岩石板切面孔隙颗粒锐利"
+      ]
+    }
+  ]
+}

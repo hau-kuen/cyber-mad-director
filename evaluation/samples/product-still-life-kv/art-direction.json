@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "sample-still-life-kv-03",
+  "produced_by": "art-director",
+  "upstream_refs": [
+    {
+      "schema_type": "visual-bible",
+      "ref_id": "sample-still-life-kv-03",
+      "path": "evaluation/samples/product-still-life-kv/visual-bible.json"
+    }
+  ],
+  "composition_and_layout": {
+    "grid_strategy": "16:9 横幅右偏置三分构图，耳机主体位于画幅右侧 60% 区域，左侧 35% 留均匀深灰渐变负空间。",
+    "focal_hierarchy": [
+      "第一眼：耳机钛灰金属耳罩上的干净弧形高光带",
+      "第二眼：左侧主标题与产品参数安全区",
+      "第三眼：小羊皮耳罩细腻褶皱与粗糙玄武岩台面对比"
+    ],
+    "safe_zones": [
+      "左侧 35% 宽度全高：纯正平滑深灰渐变空间，无高光杂点，供白色主标题与 Slogan 排版。"
+    ],
+    "typography_direction": "极简几何无衬线体，字距宽松。"
+  },
+  "set_and_props": {
+    "environment_type": "专业商业静物棚拍台面",
+    "surfaces_and_backdrops": ["一块切面整齐的深灰天然玄武岩石板", "无缝深灰渐变纸背景"],
+    "key_props": ["无多余干扰道具，仅靠石板切面作为几何支撑"],
+    "spatial_depth_elements": ["前景石板虚化边缘", "中景锐利耳机主体", "后景柔化梯度光斑"]
+  },
+  "product_presentation": {
+    "hero_angle": "右前 3/4 倾斜靠立在玄武岩石板切面上，同时展示外侧金属圆环、头梁弧度与部分耳罩皮革厚度",
+    "non_negotiable_details": ["无螺丝一体转轴清晰", "小羊皮耳罩饱满不塌陷", "右耳罩侧边雕刻 logo 锐利"],
+    "logo_visibility_rule": "Logo 位于耳罩受光侧边缘，通过微弱侧逆光勾出雕刻凹槽阴影。",
+    "texture_emphasis": "拉丝金属 + 哑光羊皮 + 粗砺石材三层质感对比"
+  }
+}

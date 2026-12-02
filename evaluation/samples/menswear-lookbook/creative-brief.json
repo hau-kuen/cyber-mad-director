@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "sample-menswear-lookbook-02",
+  "produced_by": "master-director",
+  "title": "2026 春夏都市松弛男装 Lookbook",
+  "brand": {
+    "name": "NORTHYARD",
+    "category": "都市机能男装",
+    "positioning": "建筑感剪裁与透气天然混纺面料",
+    "tone": ["松弛秩序", "建筑线条", "克制日常"]
+  },
+  "product": {
+    "name": "亚麻混纺单排扣风衣 + 阔腿西裤",
+    "sku_or_variant": "暖石灰 / 鼠尾草灰",
+    "key_features": ["落肩宽松剪裁", "挺括垂坠亚麻混纺面料", "隐藏式牛角扣"],
+    "hero_details_to_preserve": ["肩线落点自然不塌", "风衣下摆随风摆动褶皱", "裤脚堆叠与鞋面关系"]
+  },
+  "domain": "lookbook_kv_pop",
+  "workflow_tier": "L2_standard",
+  "selected_departments": ["art-director", "photography-director", "production-qa"],
+  "skipped_departments": ["creative-director", "film-director"],
+  "mode_switches": {
+    "lighting_mode": "natural_location",
+    "film_mode": "none"
+  },
+  "objective": "为春夏订货会画册与官网 Lookbook 提供造型统一、面料垂坠感真实可信的系列成片。",
+  "target_audience": "28-40 岁建筑、设计、创意行业男性",
+  "channels": ["官网 Lookbook", "实体门店 POP 灯箱", "订货会印刷画册"],
+  "deliverables": [
+    {
+      "id": "deliv-lookbook-01",
+      "type": "lookbook_series",
+      "aspect_ratio": "3:4",
+      "count": 2,
+      "target_models": ["midjourney-v7", "flux-pro"]
+    }
+  ]
+}

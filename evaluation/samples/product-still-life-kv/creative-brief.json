@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "sample-still-life-kv-03",
+  "produced_by": "master-director",
+  "title": "SOUNDARC S1 旗舰头戴降噪耳机商业静物 KV",
+  "brand": {
+    "name": "SOUNDARC",
+    "category": "高端无线声学硬件",
+    "positioning": "精密金属工艺与建筑声学极简设计",
+    "tone": ["精密冷峻", "材质纯粹", "零冗余修饰"]
+  },
+  "product": {
+    "name": "SOUNDARC S1",
+    "sku_or_variant": "钛灰阳极氧化铝 + 浅灰羊皮耳罩",
+    "key_features": ["CNC 一体成型钛灰金属头梁", "透气记忆棉小羊皮耳罩", "无可见螺丝转轴"],
+    "hero_details_to_preserve": ["耳罩外侧拉丝金属圆环纹理", "细腻小羊皮压褶质感", "右耳罩边缘极简雕刻 logo"]
+  },
+  "domain": "product_still_life",
+  "workflow_tier": "L2_standard",
+  "selected_departments": ["art-director", "photography-director", "production-qa"],
+  "skipped_departments": ["creative-director", "film-director"],
+  "mode_switches": {
+    "lighting_mode": "studio_controlled",
+    "film_mode": "none"
+  },
+  "objective": "打造电商首页头图与线下旗舰店灯箱使用的精密静物主 KV，零畸变还原金属与皮革材质对比。",
+  "target_audience": "对工业设计与音质挑剔的数码/设计从业者",
+  "channels": ["官网产品页 Hero", "线下旗舰店灯箱"],
+  "deliverables": [
+    {
+      "id": "deliv-still-kv",
+      "type": "product_still",
+      "aspect_ratio": "16:9",
+      "count": 1,
+      "target_models": ["flux-pro", "midjourney-v7"]
+    }
+  ]
+}

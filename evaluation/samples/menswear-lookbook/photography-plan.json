@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "sample-menswear-lookbook-02",
+  "produced_by": "photography-director",
+  "upstream_refs": [
+    {
+      "schema_type": "visual-bible",
+      "ref_id": "sample-menswear-lookbook-02",
+      "path": "evaluation/samples/menswear-lookbook/visual-bible.json"
+    },
+    {
+      "schema_type": "art-direction",
+      "ref_id": "sample-menswear-lookbook-02",
+      "path": "evaluation/samples/menswear-lookbook/art-direction.json"
+    }
+  ],
+  "shoot_category": "lookbook",
+  "frames": [
+    {
+      "id": "frame-look-01-full",
+      "purpose": "3:4 全身 Look 01 主图：连廊迈步动态",
+      "aspect_ratio": "3:4",
+      "camera": {
+        "format": "medium format 6x7",
+        "position": "连廊正面偏左",
+        "height": "胸部高度平视（约 130cm）",
+        "angle": "平视零俯仰畸变",
+        "distance": "4.2m",
+        "focal_length_mm": 80,
+        "aperture": "f/4",
+        "shutter_intent": "1/500s 清晰凝冻步态与衣摆微动",
+        "perspective_effect": "中画幅标准焦段保持身体比例修长真实、建筑垂直线横平竖直"
+      },
+      "lighting": {
+        "mode": "natural",
+        "key_light": "建筑连廊开口处大面积柔和漫射天光（开敞阴影区）",
+        "fill_or_negative_fill": "连廊内侧深灰阴影自然作负向吸光，保留服装暗部褶皱层次",
+        "modifiers": ["自然建筑遮挡漫射"],
+        "contrast_ratio": "2.5:1"
+      },
+      "composition": "全身完整留白居中略偏左，头顶留 10% 空间，鞋底留 8% 地面，右上角墙面干净。",
+      "subject_direction": "模特沿连廊向前斜向迈步中途，右脚脚跟刚离地，左手自然插进风衣口袋，风衣下摆向后轻扬，视线看向左前方远处而非镜头。",
+      "authenticity_controls": [
+        "亚麻面料清晰经纬织纹与自然折叠厚度",
+        "脸部保留真实皮肤肌理无磨皮",
+        "鞋底与石材地面接触阴影自然"
+      ]
+    }
+  ]
+}

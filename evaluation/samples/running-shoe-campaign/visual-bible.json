@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "sample-running-shoe-campaign-01",
+  "produced_by": "art-director",
+  "upstream_refs": [
+    {
+      "schema_type": "creative-concept",
+      "ref_id": "concept-wet-slice",
+      "path": "evaluation/samples/running-shoe-campaign/creative-concept.json"
+    }
+  ],
+  "visual_concept": "冷灰湿润清晨都市路面上的单点电光橙物理切割瞬间",
+  "color_system": {
+    "palette": [
+      {
+        "name": "湿润冷灰沥青",
+        "hex": "#5E646B",
+        "role": "background",
+        "ratio_hint": "60%",
+        "usage": "路面、高架桥墩、清晨冷调天空与大面积排版负空间"
+      },
+      {
+        "name": "雾面炭黑",
+        "hex": "#1B1D20",
+        "role": "primary",
+        "ratio_hint": "30%",
+        "usage": "跑者机能短裤/紧身衣、鞋面支撑框架与斑马线阴影"
+      },
+      {
+        "name": "电光橙",
+        "hex": "#FF551A",
+        "role": "accent",
+        "ratio_hint": "10%",
+        "usage": "AERO-CARBON 01 主体鞋面与中底推进识别区"
+      },
+      {
+        "name": "霓虹紫粉",
+        "hex": "#D926FF",
+        "role": "forbidden",
+        "ratio_hint": "0%",
+        "usage": "严禁出现的赛博夜跑污染色"
+      }
+    ],
+    "grading_direction": "高光保持干净中性冷白，暗部保留沥青颗粒与鞋底咬花细节不死黑，电光橙鞋身锁定真实色准不溢出。",
+    "contrast_and_saturation": "整体低饱和冷灰基调配合中高反差，仅产品电光橙保留高纯度。"
+  },
+  "visual_keywords": [
+    "清晨刚停雨的微湿柏油路面",
+    "干净对称的水膜斜向切开",
+    "碳纤维编织纹理",
+    "高密度工程提花网布",
+    "物理真实接触阴影"
+  ],
+  "anti_keywords": [
+    "赛博朋克霓虹倒影",
+    "能量粒子发光特效",
+    "蜡像级磨皮皮肤",
+    "悬浮不接地的鞋子"
+  ],
+  "materials_and_textures": [
+    "潮湿粗颗粒柏油",
+    "哑光编织碳板",
+    "超临界发泡微孔中底",
+    "湿润小腿肌肉皮肤微汗"
+  ],
+  "lighting_mood": "清晨柔和冷天光作底，配合低角度侧逆向硬质外拍闪光灯凝冻水花并拉出鞋身立体轮廓。",
+  "consistency_locks": {
+    "brand_identity_rules": [
+      "右上角预留反白 VELOSTRIDE 品牌标安全区",
+      "鞋侧外标保持完整清晰，不得被水花或鞋带遮挡"
+    ],
+    "product_locks": [
+      "保持 AERO-CARBON 01 厚底弧度与前掌上翘几何",
+      "外侧碳板外露窗口纹理清晰可见"
+    ],
+    "character_locks": [
+      "跑者仅露出膝盖以下发力小腿与脚踝（KV 聚焦鞋履），穿雾面炭黑专业压缩袜"
+    ],
+    "environment_locks": [
+      "清晨 06:15 城市无车空旷斑马线，地面微湿无积水潭倒影"
+    ]
+  }
+}

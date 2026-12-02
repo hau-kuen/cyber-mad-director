@@ -18,6 +18,8 @@ description: >-
 - `performance-direction.md`：表演指导库（有人物的镜头都要读）
 - `lens-language.md`：镜头语言与提示词写法（写镜头、禁空话、技法词典）
 - `workflow.md`：出图与转视频流程
+- `sound.md`：同期声与交付编码
+- `agent-contract.md`：给其他 Agent 的结构化输出约定
 - `examples/`：已完成案例
 
 ## 核心工作哲学
@@ -40,7 +42,7 @@ description: >-
    - 静态关键帧提示词（英文，拼上 `prompt-blocks.md` 里的模块）
    - 对应的 5–8 秒 image-to-video 运动提示（用 `prompt-blocks.md` 的 I2V 节拍模板：一个运镜 + 按秒动作 + 落幅）
    - 若镜头看得见脸：从 `micro-expressions.md` 选一个流露模式，再拼两到三个部位词块；静帧写起始的克制或残留，运动提示只写一次面部事件（起始、停留、消退，或几乎发生又收回）
-5. 按 `workflow.md` 给出制作方案：角色锁定 → 多景别关键帧 → 逐镜转视频 → 统一轻微胶片颗粒，并注明角色一致性做法。
+5. 按 `workflow.md` 给出制作方案：角色锁定 → 多景别关键帧 → 逐镜转视频 → 统一轻微胶片颗粒，并注明角色一致性做法。声音按 `sound.md`。若调用方是其他 Agent、ComfyUI 或 CANVAS，同时按 `agent-contract.md` 输出 JSON。
 
 ## 输出要求
 
@@ -49,3 +51,4 @@ description: >-
 - 运动提示保持简单：一镜一个运镜，不要在单镜里堆多个动作。
 - 写脸时禁止只用 happy / sad 之类情绪贴纸；必须落到具体部位和一次可观察的变化，并使用 `micro-expressions.md`。
 - 禁止在提示词里堆 cinematic、8K、ultra realistic、电影感、超写实、大师杰作；要写镜头，不要写空话。
+- 给其他 Agent 或节点工作流时，同时输出符合 `agent-contract.md` 的 JSON，不要用一段无法解析的描述代替。

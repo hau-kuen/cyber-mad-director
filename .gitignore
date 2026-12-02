@@ -4,5 +4,16 @@ assets/*
 *.tif
 *.mov
 *.mp4
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.bmp
+*.mp3
+*.wav
+*.aac
+*.flac
+*.ogg
 .DS_Store
 Thumbs.db

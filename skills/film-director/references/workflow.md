@@ -33,5 +33,5 @@
 6. **画面锁定后再做声音**
    - 按 `sound.md` 做：先替换不可用的模型音轨，再铺房间底噪与同期动作层；呼吸必须对上画面里的胸口、锁骨或嘴部。画面没锁不要反复重混。不加配乐，不加设计过的性感声。
 
-7. **交付前自查**：对照 `examples/bathroom-lover-recognition-v2.md` 的复盘分类逐项检查。若调用方是其他 Agent、ComfyUI 或 CANVAS，同时按 `agent-contract.md` 输出 JSON。
+7. **交付前自查**：对照 `../examples/bathroom-lover-recognition-v2.md` 的复盘分类逐项检查。若调用方是其他 Agent、ComfyUI 或 CANVAS，同时按 `agent-contract.md` 或新版 `schemas/shot-list.schema.json` 输出 JSON。
 

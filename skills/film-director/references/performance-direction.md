@@ -1,6 +1,6 @@
 # 表演指导库（给模特/演员的“导演话”，以及怎么写进提示词）
 
-来源案例：`examples/bathroom-lover-recognition-v2.md` 复盘。上一版把情绪写成形容词（joyful / shy / desire），模型只会贴表情，表演张力弱。本库把情绪改写成**目标、潜台词、阻力和身体事务**，再翻成模型能执行的动词。
+来源案例：`../examples/bathroom-lover-recognition-v2.md` 复盘。上一版把情绪写成形容词（joyful / shy / desire），模型只会贴表情，表演张力弱。本库把情绪改写成**目标、潜台词、阻力和身体事务**，再翻成模型能执行的动词。
 
 参考：Judith Weston《Directing Actors》的“可演指令”（action verbs、objective，不给结果指令）；布雷松“抵抗情绪而产生的情绪”。
 

@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/hau-kuen/cyber-mad-director/blob/main/schemas/photography-plan.schema.json",
+  "title": "PhotographyPlan",
+  "description": "Commercial photography execution plan produced by Photography Director.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project_id",
+    "produced_by",
+    "shoot_category",
+    "frames"
+  ],
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/schema_version" },
+    "project_id": { "type": "string", "minLength": 1 },
+    "produced_by": { "$ref": "common.schema.json#/$defs/department_id" },
+    "upstream_refs": {
+      "type": "array",
+      "items": { "$ref": "common.schema.json#/$defs/upstream_ref" }
+    },
+    "shoot_category": {
+      "type": "string",
+      "enum": [
+        "product_still_life",
+        "fashion_editorial",
+        "sportswear_action",
+        "lookbook",
+        "commercial_kv",
+        "portrait_campaign"
+      ]
+    },
+    "global_look_notes": { "type": "string" },
+    "frames": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "purpose",
+          "aspect_ratio",
+          "camera",
+          "lighting",
+          "composition",
+          "subject_direction"
+        ],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "purpose": { "type": "string", "minLength": 1 },
+          "aspect_ratio": { "type": "string", "minLength": 1 },
+          "camera": { "$ref": "common.schema.json#/$defs/camera_spec" },
+          "lighting": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["mode", "key_light", "contrast_ratio"],
+            "properties": {
+              "mode": {
+                "type": "string",
+                "enum": ["natural", "studio", "mixed_location_strobe", "available_practical"]
+              },
+              "key_light": { "type": "string", "minLength": 1 },
+              "fill_or_negative_fill": { "type": "string" },
+              "rim_or_accent": { "type": "string" },
+              "modifiers": { "type": "array", "items": { "type": "string" } },
+              "contrast_ratio": { "type": "string", "minLength": 1 },
+              "color_temperature_notes": { "type": "string" }
+            }
+          },
+          "composition": { "type": "string", "minLength": 1 },
+          "subject_direction": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Model pose/motion tension or still-life product placement and physical contact."
+          },
+          "authenticity_controls": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Real-photography texture guards: pores, fabric weave, outsole rubber grain, natural specular falloff."
+          },
+          "reference_assets": {
+            "type": "array",
+            "items": { "$ref": "common.schema.json#/$defs/asset_ref" }
+          }
+        }
+      }
+    }
+  }
+}

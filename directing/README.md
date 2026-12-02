@@ -1,5 +1,5 @@
-# directing
+# directing（历史参考）
 
-这里放可复用的导演方法，不放某个项目的完整提示词。
+> 全系统多部门路由工作流见 [`core/task-routing-matrix.md`](../core/task-routing-matrix.md) 与 [`skills/master-director/SKILL.md`](../skills/master-director/SKILL.md)。
 
-当前入口：[`方法.md`](方法.md)。提示词模块、景别和镜头写法仍在技能包里。
+本目录保留的 [`方法.md`](方法.md) 对应 **电影导演部门（`skills/film-director/`）** 的叙事分镜与关键帧五步法。

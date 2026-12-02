@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/hau-kuen/cyber-mad-director/blob/main/schemas/art-direction.schema.json",
+  "title": "ArtDirection",
+  "description": "Concrete art direction blueprint covering layout, typography, styling, set design, props, and product presentation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project_id",
+    "produced_by",
+    "composition_and_layout",
+    "set_and_props",
+    "product_presentation"
+  ],
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/schema_version" },
+    "project_id": { "type": "string", "minLength": 1 },
+    "produced_by": { "$ref": "common.schema.json#/$defs/department_id" },
+    "upstream_refs": {
+      "type": "array",
+      "items": { "$ref": "common.schema.json#/$defs/upstream_ref" }
+    },
+    "composition_and_layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["grid_strategy", "focal_hierarchy"],
+      "properties": {
+        "grid_strategy": { "type": "string", "minLength": 1 },
+        "focal_hierarchy": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "safe_zones": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Reserved negative space for logos, headlines, or POP/KV typography."
+        },
+        "typography_direction": { "type": "string" }
+      }
+    },
+    "styling_and_wardrobe": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "casting_vibe": { "type": "string" },
+        "garment_silhouettes": { "type": "array", "items": { "type": "string" } },
+        "fabrics_and_fit": { "type": "string" },
+        "hair_and_makeup": { "type": "string" },
+        "footwear_and_accessories": { "type": "string" }
+      }
+    },
+    "set_and_props": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["environment_type"],
+      "properties": {
+        "environment_type": { "type": "string", "minLength": 1 },
+        "surfaces_and_backdrops": { "type": "array", "items": { "type": "string" } },
+        "key_props": { "type": "array", "items": { "type": "string" } },
+        "spatial_depth_elements": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "product_presentation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hero_angle", "non_negotiable_details"],
+      "properties": {
+        "hero_angle": { "type": "string", "minLength": 1 },
+        "non_negotiable_details": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "logo_visibility_rule": { "type": "string" },
+        "texture_emphasis": { "type": "string" }
+      }
+    }
+  }
+}

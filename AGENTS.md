@@ -4,33 +4,34 @@
 
 ## 这是什么
 
-本仓库的可执行核心是 [`skills/电影导演/`](skills/电影导演/)。它不是 HTTP 服务，也不是现成的 ComfyUI 工作流仓库。其他 AI 应把它当作可加载的导演技能包：读入 [`SKILL.md`](skills/电影导演/SKILL.md) 后，按其中流程产出分镜、英文提示词和制作方案。
+**Cyber Mad Director** 是一套轻量、模块化、API-first 的 **AI Creative Director System**，覆盖商业广告创意、艺术指导、商业摄影（鞋服/时尚/运动/静物）、电影导演以及制作与视觉质量控制。
 
-机器可读的输出约定见 [`schemas/shot-sequence.schema.json`](schemas/shot-sequence.schema.json)。与 ComfyUI、RunningHub、[haukuen-CANVAS](https://github.com/hau-kuen/haukuen-CANVAS) 的对接说明见 [`integrations/`](integrations/)。
+它不是 HTTP 服务，也不绑定单一图像/视频模型或重型框架。其他 AI 应将其作为按需加载的 Agent Skill 套件使用：
 
-## 加载顺序
+- **总控入口**：[`skills/master-director/SKILL.md`](skills/master-director/SKILL.md)
+- **通用底层规则**：[`core/universal-rules.md`](core/universal-rules.md)
+- **任务路由矩阵**：[`core/task-routing-matrix.md`](core/task-routing-matrix.md)
+- **电影导演部门（已完成规范迁移）**：[`skills/film-director/SKILL.md`](skills/film-director/SKILL.md)（原 `skills/电影导演/` 保留兼容指针）
+- **结构化 Schema（v1.0.0）**：[`schemas/`](schemas/)（同时保留 v0 兼容 [`schemas/shot-sequence.schema.json`](schemas/shot-sequence.schema.json)）
+- **外部平台对接**：[`integrations/`](integrations/)（Codex / Claude Code / Hermes / ComfyUI / RunningHub / `haukuen-CANVAS`）
 
-1. 先读本文件和根目录 [`README.md`](README.md)。
-2. 再读 `skills/电影导演/SKILL.md`，按其中步骤按需打开附属文件，不要一次吞下整个目录后忽略流程。
-3. 产出分镜或提示词时，同时给出符合 `schemas/shot-sequence.schema.json` 的 JSON，方便下游节点或工作流消费。字段说明见 [`skills/电影导演/agent-contract.md`](skills/电影导演/agent-contract.md)。
-4. 不要修改与当前任务无关的文件。不要把生成的视频、参考静帧或其他媒体提交进仓库。
+## 加载顺序（渐进式加载，禁止一次吞全仓）
 
-## 创作红线
+1. 先读本文件与 [`core/universal-rules.md`](core/universal-rules.md)。
+2. 接到用户需求后，先读 [`skills/master-director/SKILL.md`](skills/master-director/SKILL.md) 与 [`core/task-routing-matrix.md`](core/task-routing-matrix.md)，按任务类型与复杂度确定档位（L1 轻量 / L2 标准 / L3 完整）。
+3. **仅加载当前任务真正需要的部门 Skill 及其对应 `references/`**；纯平面摄影或单图 Prompt 不得强行调用电影导演或输出视频脚本。
+4. 交付结构化输出时，严格匹配 `schemas/*.schema.json` 并标注 `schema_version`；修改 Schema 后运行 `python evaluation/validate_schemas.py` 验证。
 
-必须遵守技能包中的核心原则，尤其是：
+## 通用红线与领域切换
 
-- 人必须待在完整环境里，不要偷窥式构图。
-- 只用真实环境光，不要影棚灯感。
-- 一镜只做一件事，情绪优先于情节动作。
-- 近景关键帧必须按该景别和焦距生成，禁止从更宽的静帧裁切。
-- 提示词写镜头，不堆 `cinematic`、`8K`、`电影感` 这类空词。
-- 默认同期声，不加配乐，不加设计过的性感声。
+- **通用红线**（详见 `core/universal-rules.md`）：写具体商业/视觉/镜头/布光因果，禁用 `cinematic` / `8K` / `masterpiece` / `电影感` 等空词；禁止从宽图裁切冒充近景；不编造未核实案例与获奖记录；不提交大媒体文件进仓库。
+- **领域规则严禁跨界打架**：
+  - 商业摄影 / 鞋服棚拍 / 产品静物允许可控棚拍布光与纯色置景，以产品准确性与品牌视觉优先。
+  - 叙事电影默认遵循 `skills/film-director/` 的环境光、完整空间、微表情与同期声模式；品牌宣传片（`commercial_tvc`）允许显式切换配乐与可控电影光。
 
-更完整的判断标准见 [`persona/`](persona/)，导演方法见 [`directing/`](directing/)。
+## 对接与诚实边界
 
-## 对接边界
-
-- 本技能包产出提示词和结构化分镜，不代替用户本地的模型、ComfyUI 节点或 CANVAS 账号。
-- 不要编造未经验证的 ComfyUI 节点名、模型文件名、工作流 ID 或 API Key。
-- 不要把本技能包合并进 haukuen-CANVAS 仓库，除非用户明确要求。调用方式见 [`integrations/canvas.md`](integrations/canvas.md)。
-- 若环境缺少剪辑、调色或混音能力，说明限制并给出外部处理方案，不要声称已经生成无法实际执行的成片。
+- 本仓库输出专业方案、英文 Prompt 与结构化 JSON，不代替用户本机模型、ComfyUI 节点或 CANVAS 账号。
+- 禁止编造未经验证的 ComfyUI 节点名、本地模型文件名、RunningHub 工作流 ID 或 API Key。
+- 若当前运行环境缺乏看图审稿、剪辑、调色或混音能力，必须如实说明并在 `visual_qa.json` 中标明 `review_mode: "prompt_precheck_only"`，不得冒充视觉验收通过。
+- 不要把本技能包代码合并进 `haukuen-CANVAS` 仓库，除非用户明确要求。

@@ -47,7 +47,7 @@ a still, thinking face with active eyes and no posed expression, held composure,
 
 ---
 
-以下模块来自 `examples/bathroom-lover-recognition-v2.md` 复盘（2026-12-01）。上一版的问题：七镜全正面、平视、居中、静止，三张脸同构图，情绪写成形容词。表演写法另见 `performance-direction.md`。
+以下模块来自 `../examples/bathroom-lover-recognition-v2.md` 复盘（2026-12-01）。上一版的问题：七镜全正面、平视、居中、静止，三张脸同构图，情绪写成形容词。表演写法另见 `performance-direction.md`。
 
 ## 机位词汇（Camera position）
 

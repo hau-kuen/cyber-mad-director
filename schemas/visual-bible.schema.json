@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/hau-kuen/cyber-mad-director/blob/main/schemas/visual-bible.schema.json",
+  "title": "VisualBible",
+  "description": "Shared visual source of truth locking color, material, mood, and brand consistency across photography and film.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project_id",
+    "produced_by",
+    "visual_concept",
+    "color_system",
+    "visual_keywords",
+    "anti_keywords",
+    "consistency_locks"
+  ],
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/schema_version" },
+    "project_id": { "type": "string", "minLength": 1 },
+    "produced_by": { "$ref": "common.schema.json#/$defs/department_id" },
+    "upstream_refs": {
+      "type": "array",
+      "items": { "$ref": "common.schema.json#/$defs/upstream_ref" }
+    },
+    "visual_concept": { "type": "string", "minLength": 1 },
+    "color_system": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["palette", "grading_direction"],
+      "properties": {
+        "palette": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "common.schema.json#/$defs/color_token" }
+        },
+        "grading_direction": { "type": "string", "minLength": 1 },
+        "contrast_and_saturation": { "type": "string" }
+      }
+    },
+    "visual_keywords": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "anti_keywords": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "materials_and_textures": { "type": "array", "items": { "type": "string" } },
+    "lighting_mood": { "type": "string" },
+    "moodboard_refs": {
+      "type": "array",
+      "items": { "$ref": "common.schema.json#/$defs/asset_ref" }
+    },
+    "consistency_locks": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "brand_identity_rules": { "type": "array", "items": { "type": "string" } },
+        "product_locks": { "type": "array", "items": { "type": "string" } },
+        "character_locks": { "type": "array", "items": { "type": "string" } },
+        "environment_locks": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

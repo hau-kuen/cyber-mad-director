@@ -1,61 +1,77 @@
-# 赛博疯狂导演 · Cyber Mad Director
+# Cyber Mad Director · AI Creative Director System
 
-这是一个用于 AI 影像创作的导演工作台。当前可直接使用的核心，是可加载的「电影导演」技能包：按真实电影的镜头语言，生成分镜、提示词和视频制作方案。
+一套模块化、专业化、轻量 API-first 的 **AI 创意导演与商业视觉 Skill 系统**。
 
-它不是提示词收藏夹，也不绑定某一种科幻或潮流视觉。技能包强调环境光、多景别、呼吸感运镜和角色一致性，并可按需调用王家卫、马力克、希区柯克、大岛渚等风格。提示词默认为英文，可直接用于 ComfyUI 类节点或无限画布的图片/视频节点；分镜说明用中文。
+核心目标：让 AI Agent（Codex、Claude Code、Hermes、Cursor、haukuen-CANVAS 等）不再只是输出零散的图片/视频 Prompt，而是具备成熟商业广告制作团队的**创意策略、艺术指导、商业摄影、电影导演与制作质检**协作能力。
 
-其他 AI 把它当作技能包加载即可，不必等待一个独立的 HTTP 服务。结构化输出约定见 [`schemas/shot-sequence.schema.json`](schemas/shot-sequence.schema.json)，调用规则见 [`AGENTS.md`](AGENTS.md)。
-
-## 怎么用
-
-```bash
-git clone https://github.com/hau-kuen/cyber-mad-director.git
-```
-
-把 [`skills/电影导演/`](skills/电影导演/) 作为 skill 加载到 Hermes、Claude、GPT、Codex 或同类助手。入口是 [`skills/电影导演/SKILL.md`](skills/电影导演/SKILL.md)。完整加载说明见 [`integrations/agents.md`](integrations/agents.md)。
-
-若下游是 [haukuen-CANVAS](https://github.com/hau-kuen/haukuen-CANVAS)，用户 Skill 目前只支持单文件导入，请使用 [`integrations/canvas/SKILL.md`](integrations/canvas/SKILL.md)。系统 Skill 可以按目录安装完整技能包，但单个附属文件仍不能超过 20000 个 Unicode 字符；完整案例 `examples/bathroom-lover-recognition-v2.md` 超出此限制，不要作为 CANVAS 附属文件导入。详见 [`integrations/canvas.md`](integrations/canvas.md)。
-
-若下游是本地 ComfyUI 或 RunningHub，按 [`integrations/comfyui.md`](integrations/comfyui.md) 把 JSON 分镜里的提示词、参考图和时长填进对应节点。本仓库不提供未经验证的现成工作流 JSON。
-
-制作流程是：先锁定角色参考，再按正确的景别和焦距生成多镜静态关键帧（不要从宽画面裁切），然后逐镜做 5–8 秒图生视频，最后统一加轻微胶片颗粒。
-
-## 技能包里有什么
-
-- `SKILL.md`：接到需求时怎么做
-- `agent-contract.md`：给其他 Agent 的结构化输出约定
-- `styles.md`：导演风格库
-- `shot-sizes.md`：景别系统
-- `color-directions.md`：色彩方向库
-- `prompt-blocks.md`：模块化提示词块
-- `micro-expressions.md`：微表情与情绪流露库
-- `performance-direction.md`：表演指导库
-- `lens-language.md`：镜头语言与提示词写法
-- `workflow.md`：出图与转视频流程
-- `sound.md`：同期声与交付编码
-- `examples/`：文本分镜与复盘（成片视频不进仓库）
-
-## 目录约定
-
-| 路径 | 放什么 |
-|------|--------|
-| `skills/电影导演/` | 可加载的电影导演技能包 |
-| `schemas/` | 分镜 JSON Schema，供其他 Agent 和节点工作流消费 |
-| `integrations/` | Hermes/Claude 等加载说明，以及 ComfyUI、CANVAS 对接 |
-| `persona/` | 人设与判断标准 |
-| `directing/` | 导演方法 |
-| `prompts/` | 预留：按项目整理的提示词 |
-| `cases/` | 指向技能包里的文本案例 |
-| `assets/` | 预留：参考图索引（图片本身不进仓库） |
-
-## 不进仓库的内容
-
-生成的视频、参考静帧和其他媒体不要提交到本仓库。
-
-## 许可
-
-本仓库以 [MIT License](LICENSE) 发布。可被 [haukuen-CANVAS](https://github.com/hau-kuen/haukuen-CANVAS)（AGPL-3.0）作为外部技能调用；把本技能包复制进 CANVAS 仓库发行时，请同时遵守 CANVAS 自身的许可证。
+> **应用领域**：商业广告 Campaign · 时尚/运动鞋服摄影 · 产品商业静物 · Lookbook / 订货会 KV / 终端 POP · 品牌宣传片 / 电影短片 / AI 短剧 · AIGC 图像与视频生产。
 
 ---
 
-*Public · v0*
+## 系统架构（Master Director + 五大专业部门）
+
+```text
+用户自然语言需求
+   └─► Master Director（按 L1 轻量 / L2 标准 / L3 完整自动裁剪流程）
+         ├─► 01. Creative Director     ── creative_concept.json      （P1 建设中）
+         ├─► 02. Art Director          ── visual_bible / art_direction（P1 建设中）
+         ├─► 03. Photography Director  ── photography_plan.json      （P1 建设中）
+         ├─► 04. Film Director         ── storyboard / shot_list     （已就绪，升级自原电影导演）
+         └─► 05. Production & QA       ── image/video_prompt + visual_qa（P2 建设中）
+```
+
+- **按需裁剪，不强制全流程**：单张跑鞋 Prompt 走 L1 轻量，男装 Lookbook / 静物 KV 走 L2 标准，全案 Campaign + TVC 走 L3 完整。
+- **商业摄影与叙事电影规则解耦**：全系统通用红线在 [`core/universal-rules.md`](core/universal-rules.md)，电影叙事红线（环境光/同期声）归属 `film-director` 的 `narrative_cinema` 模式，不再阻碍商业棚拍与品牌广告。
+
+---
+
+## 当前演进状态（P0 已完成）
+
+| 阶段 | 内容 | 状态 |
+| :--- | :--- | :---: |
+| **P0 基础架构** | 通用规则与路由矩阵（`core/`）、`master-director` 总控入口、`film-director` 规范迁移与旧路径兼容、11 个版本化 JSON Schema + 校验脚本 | ✅ 已完成 |
+| **P1 商业核心部门** | `creative-director`、`art-director`、`photography-director` 专业知识库与 `film-director` 剪辑/叙事补强 | ⏳ 下一阶段 |
+| **P2 制作与 Visual QA** | `production-qa` 多模型适配层（MJ/FLUX/GPT Image/Kling/Veo/ComfyUI）、七维看图审稿闭环、CANVAS 精简版更新 | ⏳ 待启动 |
+| **P3 案例与评测** | 商业鞋服/静物/Lookbook/TVC 真实案例库、标准化 Benchmark 测试集 | ⏳ 待启动 |
+
+---
+
+## 目录结构
+
+| 路径 | 说明 |
+| :--- | :--- |
+| [`AGENTS.md`](AGENTS.md) | 给其他 AI / Agent 的调用总纲与加载顺序 |
+| [`core/`](core/) | 全系统通用红线（`universal-rules.md`）与 L1/L2/L3 路由矩阵（`task-routing-matrix.md`） |
+| [`skills/master-director/`](skills/master-director/) | 总控调度入口与 6 类高频场景工作流预设 |
+| [`skills/film-director/`](skills/film-director/) | 04 电影导演部门（规范分层 `references/` + `examples/`，完整继承原电影导演资产） |
+| [`skills/电影导演/`](skills/%E7%94%B5%E5%BD%B1%E5%AF%BC%E6%BC%94/) | 过渡兼容入口（指向 `skills/film-director/`，保证旧集成不断裂） |
+| [`schemas/`](schemas/) | 11 个 v1.0.0 版本化 JSON Schema + legacy v0 `shot-sequence.schema.json` |
+| [`evaluation/`](evaluation/) | Schema 校验脚本（`validate_schemas.py`）与后续评测集 |
+| [`integrations/`](integrations/) | Codex / Claude Code / Hermes / ComfyUI / RunningHub / `haukuen-CANVAS` 对接说明 |
+| [`cases/`](cases/) | 跨部门商业案例与分镜复盘入口 |
+
+---
+
+## 快速验证与使用
+
+```bash
+git clone https://github.com/hau-kuen/cyber-mad-director.git
+cd cyber-mad-director
+python evaluation/validate_schemas.py
+```
+
+- **Agent 通用加载**：将 `skills/master-director/`（总控）或单独的专业部门目录（如 `skills/film-director/`）加载到 Codex、Claude Code、Hermes 或 Cursor。详见 [`integrations/agents.md`](integrations/agents.md)。
+- **haukuen-CANVAS**：用户 Skill 单文件限制为 20,000 个 Unicode 字符，详见 [`integrations/canvas.md`](integrations/canvas.md) 与 [`integrations/canvas/SKILL.md`](integrations/canvas/SKILL.md)。
+- **ComfyUI / RunningHub**：按 [`integrations/comfyui.md`](integrations/comfyui.md) 消费结构化 JSON；本仓库不内置未验证的工作流 ID 或模型文件名。
+
+## 不进仓库的内容
+
+生成的图片、视频、高分辨率参考静帧与其他二进制大媒体不要提交到本仓库。
+
+## 许可
+
+本仓库以 [MIT License](LICENSE) 发布。
+
+---
+
+*Public · v1.0-alpha (P0 Architecture Ready)*

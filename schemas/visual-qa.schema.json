@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/hau-kuen/cyber-mad-director/blob/main/schemas/visual-qa.schema.json",
+  "title": "VisualQAReport",
+  "description": "Seven-dimension visual and prompt quality audit report produced by Production & Visual QA.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project_id",
+    "produced_by",
+    "review_mode",
+    "iteration_round",
+    "verdict",
+    "dimension_scores",
+    "issues"
+  ],
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/schema_version" },
+    "project_id": { "type": "string", "minLength": 1 },
+    "produced_by": { "$ref": "common.schema.json#/$defs/department_id" },
+    "upstream_refs": {
+      "type": "array",
+      "items": { "$ref": "common.schema.json#/$defs/upstream_ref" }
+    },
+    "review_mode": {
+      "type": "string",
+      "enum": ["visual_image_review", "video_keyframe_review", "prompt_precheck_only"],
+      "description": "Must truthfully reflect whether actual rendered media was visually inspected."
+    },
+    "reviewed_assets": {
+      "type": "array",
+      "items": { "$ref": "common.schema.json#/$defs/asset_ref" }
+    },
+    "iteration_round": { "type": "integer", "minimum": 1, "maximum": 5 },
+    "verdict": {
+      "type": "string",
+      "enum": ["pass", "revise", "reject_hard_fail"]
+    },
+    "overall_score": { "type": "number", "minimum": 0, "maximum": 100 },
+    "dimension_scores": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "creative_quality",
+        "visual_quality",
+        "photography_craft",
+        "brand_consistency",
+        "product_accuracy",
+        "production_feasibility",
+        "continuity"
+      ],
+      "properties": {
+        "creative_quality": { "$ref": "#/$defs/score_entry" },
+        "visual_quality": { "$ref": "#/$defs/score_entry" },
+        "photography_craft": { "$ref": "#/$defs/score_entry" },
+        "brand_consistency": { "$ref": "#/$defs/score_entry" },
+        "product_accuracy": { "$ref": "#/$defs/score_entry" },
+        "production_feasibility": { "$ref": "#/$defs/score_entry" },
+        "continuity": { "$ref": "#/$defs/score_entry" }
+      }
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["severity", "dimension", "observation", "fix_instruction"],
+        "properties": {
+          "severity": { "type": "string", "enum": ["blocker", "major", "minor"] },
+          "dimension": {
+            "type": "string",
+            "enum": [
+              "creative_quality",
+              "visual_quality",
+              "photography_craft",
+              "brand_consistency",
+              "product_accuracy",
+              "production_feasibility",
+              "continuity"
+            ]
+          },
+          "target_id": { "type": "string" },
+          "observation": { "type": "string", "minLength": 1 },
+          "fix_instruction": { "type": "string", "minLength": 1 },
+          "owner_department": { "$ref": "common.schema.json#/$defs/department_id" }
+        }
+      }
+    },
+    "next_action": { "type": "string" }
+  },
+  "$defs": {
+    "score_entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["score", "applicable", "rationale"],
+      "properties": {
+        "score": { "type": ["number", "null"], "minimum": 0, "maximum": 10 },
+        "applicable": { "type": "boolean" },
+        "rationale": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

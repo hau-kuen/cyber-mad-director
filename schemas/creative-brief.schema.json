@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/hau-kuen/cyber-mad-director/blob/main/schemas/creative-brief.schema.json",
+  "title": "CreativeBrief",
+  "description": "Normalized project brief and routing plan produced by Master Director.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project_id",
+    "produced_by",
+    "title",
+    "domain",
+    "workflow_tier",
+    "selected_departments",
+    "objective",
+    "deliverables"
+  ],
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/schema_version" },
+    "project_id": { "type": "string", "minLength": 1 },
+    "produced_by": { "$ref": "common.schema.json#/$defs/department_id" },
+    "title": { "type": "string", "minLength": 1 },
+    "brand": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "positioning": { "type": "string" },
+        "tone": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "product": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "sku_or_variant": { "type": "string" },
+        "key_features": { "type": "array", "items": { "type": "string" } },
+        "hero_details_to_preserve": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "domain": {
+      "type": "string",
+      "enum": [
+        "commercial_campaign",
+        "fashion_sportswear_photo",
+        "product_still_life",
+        "lookbook_kv_pop",
+        "brand_film_tvc",
+        "narrative_cinema",
+        "single_asset_prompt"
+      ]
+    },
+    "workflow_tier": {
+      "type": "string",
+      "enum": ["L1_light", "L2_standard", "L3_full"]
+    },
+    "selected_departments": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "common.schema.json#/$defs/department_id" }
+    },
+    "skipped_departments": {
+      "type": "array",
+      "items": { "$ref": "common.schema.json#/$defs/department_id" }
+    },
+    "mode_switches": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lighting_mode": {
+          "type": "string",
+          "enum": ["available_light_only", "studio_controlled", "commercial_mixed", "natural_location"]
+        },
+        "film_mode": {
+          "type": "string",
+          "enum": ["none", "narrative_cinema", "commercial_tvc"]
+        }
+      }
+    },
+    "objective": { "type": "string", "minLength": 1 },
+    "target_audience": { "type": "string" },
+    "channels": { "type": "array", "items": { "type": "string" } },
+    "deliverables": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "type", "aspect_ratio"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "type": {
+            "type": "string",
+            "enum": ["key_visual", "lookbook_series", "product_still", "pop_display", "social_poster", "tvc_video", "narrative_short", "single_image_prompt"]
+          },
+          "aspect_ratio": { "type": "string", "minLength": 1 },
+          "count": { "type": "integer", "minimum": 1 },
+          "duration_seconds": { "type": "number", "minimum": 1 },
+          "target_models": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "constraints": { "type": "array", "items": { "type": "string" } },
+    "reference_assets": {
+      "type": "array",
+      "items": { "$ref": "common.schema.json#/$defs/asset_ref" }
+    },
+    "open_questions": { "type": "array", "items": { "type": "string" } }
+  }
+}

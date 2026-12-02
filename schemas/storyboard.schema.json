@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/hau-kuen/cyber-mad-director/blob/main/schemas/storyboard.schema.json",
+  "title": "Storyboard",
+  "description": "Narrative structure, emotional arc, spatial blocking, and sound design produced by Film Director.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project_id",
+    "produced_by",
+    "title",
+    "film_mode",
+    "logline",
+    "beats"
+  ],
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/schema_version" },
+    "project_id": { "type": "string", "minLength": 1 },
+    "produced_by": { "$ref": "common.schema.json#/$defs/department_id" },
+    "upstream_refs": {
+      "type": "array",
+      "items": { "$ref": "common.schema.json#/$defs/upstream_ref" }
+    },
+    "title": { "type": "string", "minLength": 1 },
+    "film_mode": {
+      "type": "string",
+      "enum": ["narrative_cinema", "commercial_tvc", "ai_short_drama"]
+    },
+    "logline": { "type": "string", "minLength": 1 },
+    "target_duration_seconds": { "type": "number", "minimum": 3 },
+    "aspect_ratio": { "type": "string" },
+    "director_style": { "type": "string" },
+    "color_direction": { "type": "string" },
+    "characters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "identity_lock"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "name": { "type": "string" },
+          "identity_lock": { "type": "string", "minLength": 1 },
+          "wardrobe": { "type": "string" },
+          "reference_assets": {
+            "type": "array",
+            "items": { "$ref": "common.schema.json#/$defs/asset_ref" }
+          }
+        }
+      }
+    },
+    "locations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "description"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "description": { "type": "string", "minLength": 1 },
+          "light_sources": { "type": "array", "items": { "type": "string" } },
+          "blocking_notes": { "type": "string", "description": "Floor plan, 180-degree axis, and eyeline geography." }
+        }
+      }
+    },
+    "sound_design": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sync_ambience": { "type": "boolean", "default": true },
+        "music_score": { "type": "boolean", "default": false },
+        "voiceover": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    },
+    "beats": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["beat_id", "emotion_or_message", "action_summary"],
+        "properties": {
+          "beat_id": { "type": "string", "minLength": 1 },
+          "time_range_hint": { "type": "string" },
+          "emotion_or_message": { "type": "string", "minLength": 1 },
+          "action_summary": { "type": "string", "minLength": 1 },
+          "transition_out": { "type": "string" }
+        }
+      }
+    }
+  }
+}

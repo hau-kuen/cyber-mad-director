@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/hau-kuen/cyber-mad-director/blob/main/schemas/creative-concept.schema.json",
+  "title": "CreativeConcept",
+  "description": "Campaign strategy, consumer insight, and evaluated creative directions produced by Creative Director.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project_id",
+    "produced_by",
+    "brand_diagnosis",
+    "consumer_insight",
+    "core_proposition",
+    "concept_options",
+    "recommended_concept_id"
+  ],
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/schema_version" },
+    "project_id": { "type": "string", "minLength": 1 },
+    "produced_by": { "$ref": "common.schema.json#/$defs/department_id" },
+    "upstream_refs": {
+      "type": "array",
+      "items": { "$ref": "common.schema.json#/$defs/upstream_ref" }
+    },
+    "brand_diagnosis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["positioning", "differentiation_gap"],
+      "properties": {
+        "positioning": { "type": "string", "minLength": 1 },
+        "differentiation_gap": { "type": "string", "minLength": 1 },
+        "competitor_cliches_to_avoid": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "consumer_insight": { "type": "string", "minLength": 1 },
+    "core_proposition": { "type": "string", "minLength": 1 },
+    "concept_options": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "big_idea", "visual_metaphor", "commercial_assessment"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "big_idea": { "type": "string", "minLength": 1 },
+          "visual_metaphor": { "type": "string", "minLength": 1 },
+          "tagline_candidates": { "type": "array", "items": { "type": "string" } },
+          "campaign_extension": { "type": "array", "items": { "type": "string" } },
+          "reference_benchmarks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["title", "source", "relevance"],
+              "properties": {
+                "title": { "type": "string" },
+                "source": { "type": "string" },
+                "relevance": { "type": "string" }
+              }
+            }
+          },
+          "commercial_assessment": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["memorability", "differentiation", "conversion_relevance", "execution_feasibility"],
+            "properties": {
+              "memorability": { "type": "string" },
+              "differentiation": { "type": "string" },
+              "conversion_relevance": { "type": "string" },
+              "execution_feasibility": { "type": "string" },
+              "risks": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        }
+      }
+    },
+    "recommended_concept_id": { "type": "string", "minLength": 1 },
+    "recommendation_rationale": { "type": "string" }
+  }
+}

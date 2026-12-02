@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/hau-kuen/cyber-mad-director/blob/main/schemas/common.schema.json",
+  "title": "CyberMadDirectorCommonDefs",
+  "description": "Shared JSON Schema definitions across all Cyber Mad Director departments.",
+  "$defs": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "default": "1.0.0",
+      "description": "Semantic version of this schema contract."
+    },
+    "department_id": {
+      "type": "string",
+      "enum": [
+        "master-director",
+        "creative-director",
+        "art-director",
+        "photography-director",
+        "film-director",
+        "production-qa"
+      ]
+    },
+    "upstream_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_type", "ref_id"],
+      "properties": {
+        "schema_type": { "type": "string", "minLength": 1 },
+        "ref_id": { "type": "string", "minLength": 1 },
+        "path": { "type": "string" }
+      }
+    },
+    "asset_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "role", "uri"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "role": {
+          "type": "string",
+          "enum": [
+            "product_reference",
+            "character_reference",
+            "style_reference",
+            "moodboard",
+            "location_reference",
+            "wardrobe_reference",
+            "layout_reference",
+            "generated_output"
+          ]
+        },
+        "uri": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Local path, canvas node id, or URL. Do not commit binary media into this repository."
+        },
+        "notes": { "type": "string" }
+      }
+    },
+    "color_token": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "role"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "role": {
+          "type": "string",
+          "enum": ["primary", "secondary", "accent", "neutral", "background", "forbidden"]
+        },
+        "ratio_hint": { "type": "string", "description": "Approximate visual share, e.g. 60%, 30%, 10%." },
+        "usage": { "type": "string" }
+      }
+    },
+    "camera_spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["focal_length_mm"],
+      "properties": {
+        "format": {
+          "type": "string",
+          "description": "Sensor or film format, e.g. full-frame 35mm, medium format 6x7, large format 4x5, Super 35."
+        },
+        "position": { "type": "string" },
+        "height": { "type": "string" },
+        "angle": { "type": "string" },
+        "distance": { "type": "string" },
+        "focal_length_mm": { "type": "number", "exclusiveMinimum": 0 },
+        "aperture": { "type": "string", "description": "e.g. f/2, f/8, f/11." },
+        "shutter_intent": {
+          "type": "string",
+          "description": "e.g. freeze fast motion 1/2000s, subtle motion blur 1/30s, natural 180-degree shutter."
+        },
+        "perspective_effect": { "type": "string" },
+        "movement": { "type": "string", "description": "One primary move only for video shots." }
+      }
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/hau-kuen/cyber-mad-director/blob/main/schemas/image-prompt.schema.json",
+  "title": "ImagePromptPackage",
+  "description": "Model-adapted image generation prompt package produced by Production & Visual QA.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project_id",
+    "produced_by",
+    "target_model",
+    "items"
+  ],
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/schema_version" },
+    "project_id": { "type": "string", "minLength": 1 },
+    "produced_by": { "$ref": "common.schema.json#/$defs/department_id" },
+    "upstream_refs": {
+      "type": "array",
+      "items": { "$ref": "common.schema.json#/$defs/upstream_ref" }
+    },
+    "target_model": {
+      "type": "string",
+      "minLength": 1,
+      "description": "e.g. midjourney-v7, flux-dev, gpt-image, gemini-image, comfyui-generic, runninghub-generic."
+    },
+    "global_locks": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "style_lock": { "type": "string" },
+        "product_lock": { "type": "string" },
+        "character_lock": { "type": "string" },
+        "texture_lock": { "type": "string" }
+      }
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "source_frame_or_shot_id", "aspect_ratio", "prompt"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "source_frame_or_shot_id": { "type": "string", "minLength": 1 },
+          "aspect_ratio": { "type": "string", "minLength": 1 },
+          "prompt": { "type": "string", "minLength": 1 },
+          "negative_prompt": { "type": "string" },
+          "model_parameters": {
+            "type": "object",
+            "description": "Model-specific flags such as --ar, --stylize, --sref, seed, cfg, steps.",
+            "additionalProperties": true
+          },
+          "reference_bindings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["asset_id", "binding_mode"],
+              "properties": {
+                "asset_id": { "type": "string", "minLength": 1 },
+                "binding_mode": {
+                  "type": "string",
+                  "enum": ["product_identity", "character_identity", "style_ref", "composition_control", "pose_control", "color_ref"]
+                },
+                "weight_hint": { "type": "string" }
+              }
+            }
+          },
+          "execution_notes": { "type": "string" }
+        }
+      }
+    }
+  }
+}
